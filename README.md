@@ -4,9 +4,9 @@
 
 | 文件 | 内容 |
 |---|---|
-| [`index.html`](./index.html) | 作品集单页（Motiverse / Budget+ / prd-generator / 小东西 / 经历 / 简历 PDF）|
+| [`index.html`](./index.html) | 作品集单页（Motiverse / Budget+ / prd-generator / 小东西 / 经历）|
 | [`OUTLINE.md`](./OUTLINE.md) | 大纲 v0.2（结构、项目、评审结论）|
-| `assets/` | 截图与简历 PDF |
+| `assets/` | 截图 |
 
 本人：谭恩雨（Terence），产品经理 6 年，深圳 · 找 **AI 产品经理**（须 Agent 落地实战）岗位。
 
@@ -17,7 +17,7 @@
 3. Budget+
 4. prd-generator
 5. 小东西（cloud-slingshot / naiwashin / pawtrail / tudou-jump / fanfan / merge-worker）
-6. 经历 + 简历 PDF 下载
+6. 经历
 7. 联系（邮箱 + GitHub，**不放手机号**）
 
 ## 修改记录
