@@ -1,6 +1,6 @@
 # portfolio · 谭恩雨的作品集
 
-> 线上地址：**https://maxterence.github.io/portfolio/** （单页，2026-12-21 上线）
+> 线上地址：**https://maxterence.github.io/portfolio/** （中文单页）· 英文版 **https://maxterence.github.io/portfolio/en/** （2026-12-21）
 
 | 文件 | 内容 |
 |---|---|
@@ -25,3 +25,4 @@
 - Hermes · 2026-12-21 · 建库 + 大纲 v0.1
 - Hermes · 2026-12-21 · 大纲 v0.2（按评审意见改）
 - Hermes · 2026-12-21 · 单页上线 + 截图/简历 PDF
+- Hermes · 2026-12-21 · 换深色终端风；按 Muse 评审改（名字加大 + 岗位行、加「我的角色」、Motiverse 精简、Budget+ 取舍换序、小东西并成 4 个、删不实表述）；加英文版
