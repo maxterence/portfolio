@@ -11,239 +11,25 @@
 <meta name="theme-color" content="#0a0f0b">
 <link rel="alternate" hreflang="zh-CN" href="../index.html">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%230a0f0b'/><text x='16' y='23' font-size='18' text-anchor='middle' fill='%236bff9e' font-family='monospace'>$</text></svg>">
-<style>
-  @font-face { font-family: "Martian Mono"; src: url("../assets/fonts/martian-mono-400.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
-  @font-face { font-family: "Martian Mono"; src: url("../assets/fonts/martian-mono-500.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
-  @font-face { font-family: "Martian Mono"; src: url("../assets/fonts/martian-mono-700.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
-
-  :root {
-    color-scheme: dark;
-    --paper: #0a0f0b;
-    --paper-2: #101710;
-    --paper-3: #172015;
-    --ink: #d9f6dd;
-    --ink-2: #a9d9ae;
-    --muted: #6e8f74;
-    --rule: #1e2a1e;
-    --rule-2: #2f422f;
-    --accent: #6bff9e;
-    --accent-ink: #06130a;
-    --accent-wash: #0f2a18;
-    --font: "Martian Mono", ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", "PingFang SC", "Microsoft YaHei", monospace;
-    --gap: 22px;
-  }
-  * { box-sizing: border-box; }
-  html, body { overflow-x: clip; }
-  html { scroll-behavior: smooth; scroll-padding-top: 62px; }
-  body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font); font-size: 15px; line-height: 1.68; -webkit-font-smoothing: antialiased; font-variant-numeric: tabular-nums; }
-  a { color: var(--ink-2); text-decoration: underline dotted var(--rule-2); text-underline-offset: 3px; }
-  a:hover { color: var(--accent); text-decoration-color: var(--accent); }
-  img { max-width: 100%; }
-  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-
-  .page { max-width: 1080px; margin: 0 auto; padding: 0 var(--gap) 88px; }
-  .prompt { color: var(--muted); }
-
-  /* ---------- nav ---------- */
-  .nav { position: sticky; top: 0; z-index: 30; background: rgba(10,15,11,.94); border-bottom: 1px solid var(--rule); }
-  .nav__in { display: flex; align-items: center; justify-content: space-between; gap: 16px; max-width: 1080px; margin: 0 auto; padding: 12px var(--gap); }
-  .nav__mark { color: var(--ink); text-decoration: none; white-space: nowrap; flex: none; font-size: 14px; }
-  .nav__mark .prompt { color: var(--accent); }
-  .nav__links { display: flex; gap: 16px; font-size: 13px; }
-  .nav__links a { white-space: nowrap; text-decoration: none; color: var(--muted); }
-  .nav__links a:hover { color: var(--accent); }
-  .nav__links a.lang { color: var(--accent); }
-  @media (max-width: 700px) {
-    .nav__links { gap: 13px; font-size: 12px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
-    .nav__links::-webkit-scrollbar { display: none; }
-  }
-
-  /* ---------- type ---------- */
-  h1, h2, h3 { font-weight: 500; letter-spacing: -0.02em; line-height: 1.14; margin: 0; }
-  h1 { font-size: clamp(2.9rem, 9vw, 4.6rem); }
-  h2 { font-size: clamp(1.45rem, 2.6vw + .7rem, 2.2rem); }
-  h3 { font-size: 1.05rem; }
-  p { margin: 0; }
-  .kicker { font-size: 12.5px; color: var(--muted); margin: 0 0 16px; }
-  .kicker .prompt { color: var(--accent); }
-  .lead { font-size: clamp(1rem, .35vw + .95rem, 1.12rem); color: var(--ink-2); max-width: 46em; margin: 0 0 26px; }
-  .lead strong { color: var(--ink); font-weight: 700; }
-  .meta-line { font-size: 12.5px; color: var(--muted); margin: 0 0 14px; }
-  .who { font-size: 13px; color: var(--ink-2); margin: 0 0 26px; padding-left: 10px; border-left: 2px solid var(--accent); }
-  .who b { color: var(--accent); font-weight: 500; }
-
-  /* ---------- hero ---------- */
-  .hero { padding: 58px 0 42px; }
-  .hero h1 { margin: 10px 0 10px; color: var(--ink); }
-  .hero__title { font-size: clamp(1.05rem, 1.3vw, 1.3rem); color: var(--accent); margin: 0 0 20px; letter-spacing: 0; }
-  .acts { display: flex; gap: 12px; flex-wrap: wrap; margin: 0 0 38px; }
-  .figs { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); border-top: 1px solid var(--rule-2); border-bottom: 1px solid var(--rule); }
-  @media (min-width: 760px) { .figs { grid-template-columns: repeat(4, minmax(0,1fr)); } }
-  .figs div { padding: 16px 16px 16px 0; }
-  .figs div + div { border-left: 1px solid var(--rule); padding-left: 16px; }
-  .figs dt { font-size: clamp(1.5rem, 3vw, 2.05rem); font-weight: 400; line-height: 1.1; letter-spacing: -0.02em; }
-  .figs dd { margin: 6px 0 0; font-size: 12px; color: var(--muted); }
-
-  /* ---------- controls ---------- */
-  .btn { display: inline-block; font: inherit; font-size: 13.5px; padding: 10px 18px; border: 1px solid var(--ink-2); background: transparent; color: var(--ink-2); text-decoration: none; cursor: pointer; transition: background-color .12s steps(1), color .12s steps(1), border-color .12s steps(1); }
-  .btn:hover { background: var(--paper-3); color: var(--ink); border-color: var(--ink); }
-  .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
-  .btn.primary:hover { background: var(--ink); border-color: var(--ink); }
-
-  /* ---------- sections ---------- */
-  .case { padding-top: 52px; margin-top: 52px; border-top: 1px solid var(--rule); }
-
-  /* ---------- motiverse case ---------- */
-  .layout { display: grid; gap: 30px; }
-  @media (min-width: 940px) { .layout { grid-template-columns: 380px minmax(0, 1fr); align-items: start; } }
-  figure.shot { margin: 0; }
-  figure.shot img { display: block; width: 100%; max-width: 380px; height: auto; border: 1px solid var(--rule-2); }
-  figure.shot figcaption { font-size: 12px; color: var(--muted); margin-top: 10px; max-width: 380px; }
-
-  .replica { border: 1px solid var(--rule-2); background: var(--paper-2); }
-  .replica__head { padding: 16px 18px 14px; border-bottom: 1px solid var(--rule); }
-  .replica__head .tag { font-size: 12px; color: var(--accent); margin: 0 0 6px; }
-  .replica__head h3 { font-size: clamp(1.1rem, 1.2vw + .85rem, 1.4rem); margin: 0 0 6px; }
-  .replica__head .note { font-size: 12px; color: var(--muted); }
-
-  .tabs { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); border-bottom: 1px solid var(--rule); }
-  @media (min-width: 720px) { .tabs { grid-template-columns: repeat(4, minmax(0,1fr)); } }
-  .tabs button { appearance: none; font: inherit; font-size: 13px; text-align: left; padding: 12px 14px; background: transparent; color: var(--muted); border: 0; border-right: 1px solid var(--rule); border-bottom: 1px solid var(--rule); cursor: pointer; }
-  .tabs button:nth-child(2n) { border-right: 0; }
-  .tabs button:nth-last-child(-n+2) { border-bottom: 0; }
-  @media (min-width: 720px) {
-    .tabs button { border-bottom: 0; }
-    .tabs button:nth-child(2n) { border-right: 1px solid var(--rule); }
-    .tabs button:last-child { border-right: 0; }
-  }
-  .tabs button .n { color: var(--rule-2); margin-right: 6px; }
-  .tabs button[aria-selected="true"] { background: var(--accent-wash); color: var(--ink); box-shadow: inset 0 2px 0 var(--accent); }
-  .tabs button[aria-selected="true"] .n { color: var(--accent); }
-  .tabs button:hover { color: var(--ink); }
-
-  .stage-wrap { padding: 18px; border-bottom: 1px solid var(--rule); }
-  .stage { border: 1px solid var(--rule); background: var(--paper); min-height: 292px; }
-  .stage__bar { display: flex; align-items: center; gap: 8px; padding: 9px 12px; border-bottom: 1px solid var(--rule); background: var(--paper-2); }
-  .dot { width: 7px; height: 7px; background: var(--rule-2); }
-  .stage__title { font-size: 12px; color: var(--muted); margin-left: 4px; }
-  .stage__body { padding: 16px; }
-
-  .mock-chat { display: grid; gap: 10px; max-width: 440px; }
-  .bubble { font-size: 12.5px; line-height: 1.6; padding: 8px 11px; border: 1px solid var(--rule); background: var(--paper-2); color: var(--ink-2); max-width: 90%; }
-  .bubble.user { justify-self: end; background: var(--accent-wash); border-color: var(--rule-2); color: var(--ink); }
-  .pill-zone { position: relative; margin-top: 18px; height: 104px; border: 1px dashed var(--rule-2); background: var(--paper-2); }
-  .pill-zone .hint { position: absolute; left: 12px; top: 10px; font-size: 11.5px; color: var(--muted); }
-  .floatpill { position: absolute; right: 12px; bottom: 14px; width: 208px; height: 58px; background: var(--paper-3); color: var(--ink); display: flex; align-items: center; gap: 10px; padding: 0 13px; border: 1px solid var(--accent); cursor: pointer; font: inherit; text-align: left; }
-  .floatpill:hover { background: var(--accent-wash); }
-  .floatpill .badge { width: 26px; height: 26px; background: var(--accent); display: grid; place-items: center; flex: none; }
-  .floatpill .t { display: block; font-size: 12px; font-weight: 500; line-height: 1.25; white-space: nowrap; }
-  .floatpill .s { display: block; font-size: 10px; color: var(--muted); line-height: 1.3; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-
-  .route { display: flex; align-items: center; gap: 10px; font-size: 13.5px; margin-bottom: 12px; flex-wrap: wrap; color: var(--ink); }
-  .route .app { display: inline-flex; align-items: center; gap: 8px; }
-  .route .ico { width: 24px; height: 24px; display: grid; place-items: center; font-size: 12px; border: 1px solid var(--rule-2); color: var(--ink-2); }
-  .swap { appearance: none; border: 1px solid var(--rule-2); background: transparent; width: 26px; height: 26px; cursor: pointer; display: grid; place-items: center; font-size: 13px; color: var(--ink-2); font-family: var(--font); }
-  .swap:hover { border-color: var(--accent); color: var(--accent); }
-  .session-list { display: grid; gap: 8px; }
-  .session { appearance: none; font: inherit; font-size: 13px; text-align: left; width: 100%; display: flex; justify-content: space-between; gap: 12px; align-items: center; padding: 10px 12px; border: 1px solid var(--rule); background: transparent; color: var(--ink-2); cursor: pointer; }
-  .session:hover { background: var(--paper-2); color: var(--ink); }
-  .session[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-wash); color: var(--ink); }
-  .session .meta { font-size: 11.5px; color: var(--muted); white-space: nowrap; }
-  .rule-hint { font-size: 12px; color: var(--muted); margin: 12px 0 0; padding-left: 10px; border-left: 2px solid var(--rule-2); }
-
-  .preview-tools { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 10px; flex-wrap: wrap; }
-  .preview-tools label { font-size: 12.5px; display: inline-flex; align-items: center; gap: 7px; cursor: pointer; color: var(--ink-2); }
-  .preview-count { font-size: 11.5px; color: var(--muted); }
-  pre.preview { margin: 0; padding: 12px; background: var(--paper-2); border: 1px solid var(--rule); font-family: var(--font); font-size: 11px; line-height: 1.7; white-space: pre-wrap; word-break: break-word; color: var(--ink-2); max-height: 250px; overflow: auto; }
-  .drop-note { font-size: 11.5px; color: var(--accent); margin: 8px 0 0; }
-
-  .flow-steps { list-style: none; margin: 0 0 14px; padding: 0; display: grid; gap: 10px; }
-  .flow-steps li { display: grid; grid-template-columns: 18px minmax(0,1fr); gap: 8px; font-size: 12.5px; color: var(--ink-2); }
-  .flow-steps .idx { color: var(--accent); }
-  code { font-family: var(--font); font-size: 11.5px; background: var(--paper-3); color: var(--ink-2); padding: 1px 4px; word-break: break-all; }
-  .status { font-size: 12px; color: var(--muted); margin: 12px 0 0; min-height: 1.4em; }
-
-  .why { padding: 15px 18px 17px; font-size: 13px; color: var(--ink-2); background: var(--paper-2); }
-  .why p { max-width: 68ch; }
-  .why b { color: var(--ink); font-weight: 500; }
-
-  .takes { margin: 42px 0 0; display: grid; gap: 22px; }
-  .takes > h3 { margin: 0 0 4px; }
-  .take { display: grid; gap: 6px; }
-  @media (min-width: 720px) { .take { grid-template-columns: 180px minmax(0,1fr); gap: 22px; } }
-  .take h4 { margin: 0; font-size: 13.5px; font-weight: 500; color: var(--ink); }
-  .take p { color: var(--ink-2); font-size: 13.5px; max-width: 56em; }
-
-  .data { margin-top: 38px; padding-top: 20px; border-top: 1px solid var(--rule-2); }
-  .data ul { margin: 12px 0 0; padding: 0; list-style: none; display: grid; gap: 8px; font-size: 13.5px; color: var(--ink-2); }
-  .data li::before { content: "— "; color: var(--muted); }
-  .fine { font-size: 12px; color: var(--muted); margin-top: 20px; }
-
-  /* ---------- shots ---------- */
-  .shots { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 18px; margin: 36px 0 0; }
-  @media (min-width: 780px) { .shots { grid-template-columns: repeat(4, minmax(0,1fr)); } }
-  .shots figure { margin: 0; }
-  .shots img { display: block; width: 100%; height: auto; border: 1px solid var(--rule-2); }
-  .shots figcaption { font-size: 11.5px; color: var(--muted); margin-top: 8px; }
-
-  /* ---------- rows (small things) ---------- */
-  .rows { list-style: none; margin: 30px 0 0; padding: 0; border-top: 1px solid var(--rule-2); }
-  .rows li { display: grid; gap: 6px; padding: 16px 0; border-bottom: 1px solid var(--rule); }
-  @media (min-width: 820px) { .rows li { grid-template-columns: 190px minmax(0,1fr) 190px; gap: 20px; align-items: baseline; } }
-  .rows .name { font-size: 14px; color: var(--ink); }
-  .rows .desc { font-size: 13px; color: var(--ink-2); }
-  .rows .link { font-size: 12.5px; }
-  .rows .link a { text-decoration: none; color: var(--accent); }
-  .rows .link a:hover { text-decoration: underline; }
-  .rows .link .dim { color: var(--muted); }
-
-  /* ---------- table ---------- */
-  .table { width: 100%; border-collapse: collapse; font-size: 13.5px; margin: 26px 0 0; }
-  .table th, .table td { text-align: left; padding: 11px 12px 11px 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
-  .table thead th { font-weight: 500; font-size: 12px; color: var(--muted); border-bottom: 1px solid var(--rule-2); }
-  .table tbody th { font-weight: 400; color: var(--ink); white-space: nowrap; }
-  .table td { color: var(--ink-2); }
-  @media (max-width: 700px) {
-    .table thead { display: none; }
-    .table tr { display: block; padding: 12px 0; border-bottom: 1px solid var(--rule); }
-    .table th, .table td { display: block; border: 0; padding: 2px 0; }
-    .table tbody th { white-space: normal; }
-    .table td::before { content: "// " attr(data-label) "："; color: var(--muted); font-size: 12px; }
-  }
-
-  /* ---------- contact ---------- */
-  .reach { margin: 24px 0 0; display: grid; gap: 10px; font-size: 14px; }
-  .reach div { display: grid; gap: 2px; }
-  @media (min-width: 640px) { .reach div { grid-template-columns: 96px minmax(0,1fr); gap: 16px; align-items: baseline; } }
-  .reach dt { font-size: 12px; color: var(--muted); }
-  .reach dd { margin: 0; }
-  .reach dd a { color: var(--accent); text-decoration: none; border-bottom: 1px dotted var(--rule-2); }
-  .reach dd a:hover { border-bottom-color: var(--accent); }
-
-  .foot { border-top: 1px solid var(--rule); padding: 26px 0 48px; font-size: 12px; color: var(--muted); }
-  .foot p { margin: 0 0 6px; }
-  .foot a { color: var(--muted); }
-
-  @media (prefers-reduced-motion: no-preference) {
-    .stage__body { animation: fade .2s ease-out; }
-    @keyframes fade { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: none; } }
-  }
-  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-</style>
+<link rel="preload" href="../assets/fonts/martian-mono-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/martian-mono-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/style.css">
 </head>
 <body>
 
 <header class="nav">
   <div class="nav__in">
     <a class="nav__mark" href="#top">~/portfolio <span class="prompt">$</span></a>
-    <nav class="nav__links" aria-label="Page sections">
-      <a href="#motiverse">./motiverse</a>
-      <a href="#budget">./budget</a>
-      <a href="#more">./more</a>
-      <a href="#path">./path</a>
-      <a href="#contact">./contact</a>
-      <a class="lang" href="../index.html" hreflang="zh-CN">中文</a>
-    </nav>
+    <div class="nav__right">
+      <nav class="nav__links" aria-label="Page sections">
+        <a href="#motiverse">./motiverse</a>
+        <a href="#budget">./budget</a>
+        <a href="#more">./more</a>
+        <a href="#path">./path</a>
+        <a href="#contact">./contact</a>
+      </nav>
+      <a class="nav__lang" href="../index.html" hreflang="zh-CN">中文</a>
+    </div>
   </div>
 </header>
 
@@ -271,13 +57,15 @@
   <section class="case" id="motiverse" aria-labelledby="mv-h">
     <p class="kicker"><span class="prompt">~ $</span> cat motiverse.md</p>
     <h2 id="mv-h">Hand a stalled Agent session to another Agent</h2>
-    <p class="lead" style="margin-top:18px">When you run out of quota in Codex or Antigravity, want to switch models, or simply continue in another Agent, Motiverse condenses your latest local session into a handoff text you can <strong>check and trim</strong>, then pre-fills it into the target app — the final send is still yours.</p>
+    <p class="lead">When you run out of quota in Codex or Antigravity, want to switch models, or simply continue in another Agent, Motiverse condenses your latest local session into a handoff text you can <strong>check and trim</strong>, then pre-fills it into the target app — the final send is still yours.</p>
     <p class="meta-line"># Windows desktop tool · v0.1 · Dec 2026 · C# / WPF · .NET Framework 4.8 · no third-party dependencies</p>
     <p class="who"><b>My role:</b> product definition, trade-offs and acceptance; the code was written with AI assistance, the tests were run and verified by me.</p>
 
     <div class="layout">
       <figure class="shot">
-        <img src="../assets/img/motiverse-demo.png" width="644" height="680" alt="Motiverse main window: Codex to Antigravity at the top with a direction toggle, the source session list in the middle, the handoff text in the preview pane, and Copy only / Go to Antigravity at the bottom.">
+        <button class="shot-btn" type="button" aria-label="Enlarge Motiverse main window screenshot">
+          <img src="../assets/img/motiverse-demo.png" width="644" height="680" decoding="async" alt="Motiverse main window: Codex to Antigravity at the top with a direction toggle, the source session list in the middle, the handoff text in the preview pane, and Copy only / Go to Antigravity at the bottom.">
+        </button>
         <figcaption>v0.1 main window. The preview pane is the handoff text that gets copied; the screenshot shows the built-in sample, “7-day reading reminder”.</figcaption>
       </figure>
 
@@ -341,18 +129,18 @@
                   <label><input type="checkbox" id="lastOnly"> Last instruction only</label>
                   <span class="preview-count" id="previewCount" aria-live="polite"></span>
                 </div>
-                <pre class="preview" id="previewText"></pre>
+                <textarea class="preview" id="previewText" rows="10" spellcheck="false" aria-label="Handoff preview text"></textarea>
                 <p class="drop-note" id="dropNote" hidden>Option A and the earlier turn are gone: the receiver only knows “use B, no popup, two lines ≤18 chars” — it does not know what B is and will ask you first.</p>
               </div>
             </div>
 
             <div class="stage" id="panel4" role="tabpanel" aria-labelledby="tab4" hidden>
-              <div class="stage__bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="stage__title">Target app · Antigravity</span></div>
+              <div class="stage__bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="stage__title" id="step4Title">Target app · Antigravity</span></div>
               <div class="stage__body">
                 <ol class="flow-steps">
                   <li><span class="idx">1</span><span>Writes a draft on your machine: <code>%LocalAppData%\Motiverse\Drafts\motiverse-draft-9f3c….md</code>, cleaned up after 24 hours.</span></li>
-                  <li><span class="idx">2</span><span>Opens the target app with a short pre-filled instruction: <code>antigravity://open?prompt=【Motiverse · Handoff】read the local handoff file…</code>. The body never enters the link; past 1950 characters it falls back to copy-only.</span></li>
-                  <li><span class="idx">3</span><span>You pick the project in Antigravity, start a new chat, <b>Ctrl+V</b>, check it, and press send yourself.</span></li>
+                  <li><span class="idx">2</span><span>Opens the target app with a short pre-filled instruction: <code id="step4Proto">antigravity://open?prompt=【Motiverse · Handoff】read the local handoff file…</code>. The body never enters the link; past 1950 characters it falls back to copy-only.</span></li>
+                  <li><span class="idx">3</span><span>You pick the project in <span id="step4Target">Antigravity</span>, start a new chat, <b>Ctrl+V</b>, check it, and press send yourself.</span></li>
                 </ol>
                 <div class="acts">
                   <button class="btn primary" type="button" id="goBtn">Copy and open Antigravity</button>
@@ -361,14 +149,14 @@
                 <p class="status" id="status" aria-live="polite"></p>
               </div>
             </div>
-
-            <div class="why" id="why" aria-live="polite"><p><b>Why a floating button first, not a global hotkey:</b> hotkeys get taken by other software (the trial notes say: if it is taken, double-click the tray icon). A floating button that stays on top, never steals focus and can be dragged keeps the main scene inside the original app — the switch is a single action in the middle.</p></div>
           </div>
+
+          <div class="why" id="why" aria-live="polite"><p><b>Why a floating button first, not a global hotkey:</b> hotkeys get taken by other software (the trial notes say: if it is taken, double-click the tray icon). A floating button that stays on top, never steals focus and can be dragged keeps the main scene inside the original app — the switch is a single action in the middle.</p></div>
         </div>
       </div>
     </div>
 
-    <dl class="figs" style="margin-top:38px" aria-label="Hard numbers">
+    <dl class="figs figs--spaced" aria-label="Hard numbers">
       <div><dt>1,825</dt><dd># lines of C# / WPF</dd></div>
       <div><dt>66</dt><dd># assertions, 6 test files</dd></div>
       <div><dt>3</dt><dd># docs (design, trial notes, README)</dd></div>
@@ -405,7 +193,7 @@
   <section class="case" id="budget" aria-labelledby="bp-h">
     <p class="kicker"><span class="prompt">~ $</span> cat budget-plus.md</p>
     <h2 id="bp-h">Charge every installment payment against this month</h2>
-    <p class="lead" style="margin-top:18px">A bookkeeping app records an installment as one lump expense. Budget+ charges <strong>each monthly payment against the current month</strong>, so “how much can I still spend” is finally the right number. Set the monthly budget first; every expense and every installment recalculates what is left.</p>
+    <p class="lead">A bookkeeping app records an installment as one lump expense. Budget+ charges <strong>each monthly payment against the current month</strong>, so “how much can I still spend” is finally the right number. Set the monthly budget first; every expense and every installment recalculates what is left.</p>
     <p class="meta-line"># Bookkeeping app · UniApp + Vue3 + Pinia · v1.0.0-alpha.7 · 2026</p>
     <p class="who"><b>My role:</b> product definition, trade-offs and acceptance; the code was written with AI assistance, the tests were run and verified by me.</p>
 
@@ -418,19 +206,27 @@
 
     <div class="shots">
       <figure>
-        <img src="../assets/img/budget-home.webp" width="540" height="960" alt="Budget+ home: monthly budget, percentage used, what is left, category progress">
+        <button class="shot-btn" type="button" aria-label="Enlarge Budget+ home screenshot">
+          <img src="../assets/img/budget-home.webp" width="540" height="960" loading="lazy" decoding="async" alt="Budget+ home: monthly budget, percentage used, what is left, category progress">
+        </button>
         <figcaption>Home: one question — how much is left this month</figcaption>
       </figure>
       <figure>
-        <img src="../assets/img/budget-installment.webp" width="540" height="960" alt="Budget+ installments page: the monthly payment of each plan">
+        <button class="shot-btn" type="button" aria-label="Enlarge Budget+ installments screenshot">
+          <img src="../assets/img/budget-installment.webp" width="540" height="960" loading="lazy" decoding="async" alt="Budget+ installments page: the monthly payment of each plan">
+        </button>
         <figcaption>Installments: each payment holds its part of the month</figcaption>
       </figure>
       <figure>
-        <img src="../assets/img/budget-report.webp" width="540" height="960" alt="Budget+ report: monthly budget versus actual spend">
+        <button class="shot-btn" type="button" aria-label="Enlarge Budget+ report screenshot">
+          <img src="../assets/img/budget-report.webp" width="540" height="960" loading="lazy" decoding="async" alt="Budget+ report: monthly budget versus actual spend">
+        </button>
         <figcaption>Report: budget vs actual</figcaption>
       </figure>
       <figure>
-        <img src="../assets/img/budget-add.webp" width="540" height="960" alt="Budget+ add entry: amount and category">
+        <button class="shot-btn" type="button" aria-label="Enlarge Budget+ add entry screenshot">
+          <img src="../assets/img/budget-add.webp" width="540" height="960" loading="lazy" decoding="async" alt="Budget+ add entry: amount and category">
+        </button>
         <figcaption>Add an entry: pick a category and you are done</figcaption>
       </figure>
     </div>
@@ -466,7 +262,7 @@
   <section class="case" id="more" aria-labelledby="more-h">
     <p class="kicker"><span class="prompt">~ $</span> ls ./more</p>
     <h2 id="more-h">Four small things I made along the way</h2>
-    <p class="lead" style="margin-top:18px">Not the headline of this portfolio, but they are the part I built with my own hands: from a TypeScript engine to a 29 KB single-file game. Each one carries numbers you can check.</p>
+    <p class="lead">Not the headline of this portfolio, but they are the part I built with my own hands: from a TypeScript engine to a 29 KB single-file game. Each one carries numbers you can check.</p>
     <p class="who"><b>My role:</b> again product definition, trade-offs and acceptance; code written with AI assistance, tests run and verified by me.</p>
 
     <ul class="rows">
@@ -498,7 +294,7 @@
     <p class="kicker"><span class="prompt">~ $</span> cat experience.log</p>
     <h2 id="path-h">Six years, six companies</h2>
     <table class="table">
-      <caption style="position:absolute;left:-9999px">Work history, July 2020 to December 2026</caption>
+      <caption class="sr-only">Work history, July 2020 to December 2026</caption>
       <thead>
         <tr><th scope="col">Period</th><th scope="col">Company</th><th scope="col">Role</th><th scope="col">What I did</th></tr>
       </thead>
@@ -548,7 +344,17 @@
     <p class="kicker"><span class="prompt">~ $</span> cat contact.txt</p>
     <h2 id="contact-h">Email me, or look at GitHub</h2>
     <dl class="reach">
-      <div><dt>mail</dt><dd><a href="mailto:terencetank@outlook.com">terencetank@outlook.com</a></dd></div>
+      <div>
+        <dt>mail</dt>
+        <dd>
+          <a href="mailto:terencetank@outlook.com">terencetank@outlook.com</a>
+          <button class="copy-btn" type="button" data-copy="terencetank@outlook.com" aria-label="Copy email address" title="Copy email">
+            <svg class="ico-copy" width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="5" y="5" width="9" height="9" stroke="currentColor" stroke-width="1.4"/><path d="M11 5V2.5H2.5V11H5" stroke="currentColor" stroke-width="1.4"/></svg>
+            <svg class="ico-check" width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5L6.5 12L13 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg>
+          </button>
+          <span class="sr-only" id="copyAnnounce" aria-live="polite"></span>
+        </dd>
+      </div>
       <div><dt>github</dt><dd><a href="https://github.com/maxterence" target="_blank" rel="noopener">github.com/maxterence</a></dd></div>
       <div><dt>city</dt><dd>Shenzhen</dd></div>
     </dl>
@@ -557,89 +363,46 @@
 </main>
 
 <footer class="foot">
-  <div class="page" style="padding:0 var(--gap)">
+  <div class="page">
     <p># Terence Tan · December 2026 · Shenzhen · <a href="../index.html" hreflang="zh-CN">中文版</a></p>
     <p># The Motiverse block is a web replica, not a live run; Budget+ screenshots are real captures (H5 build, 390×844 viewport).</p>
   </div>
 </footer>
 
+<dialog class="lightbox" id="lightbox" closedby="any" aria-label="Screenshot preview">
+  <form method="dialog" class="lightbox__bar">
+    <p class="lightbox__cap" id="lightboxCap"></p>
+    <button class="lightbox__close" type="submit" aria-label="Close preview">×</button>
+  </form>
+  <img class="lightbox__img" id="lightboxImg" alt="">
+</dialog>
+
 <script>
-(function () {
-  var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
-  var whys = {
+window.PORTFOLIO_CFG = {
+  whys: {
     1: '<b>Why a floating button first, not a global hotkey:</b> hotkeys get taken by other software (the trial notes say: if it is taken, double-click the tray icon). A floating button that stays on top, never steals focus and can be dragged keeps the main scene inside the original app — the switch is a single action in the middle.',
     2: '<b>Why 90 seconds:</b> auto-selection only looks at whether the newest session is under 2 hours old and more than 90 seconds newer than the second one; otherwise the candidates are laid out. One extra click beats mixing research context into a PRD handoff.',
     3: '<b>Why offer “last instruction only”:</b> not everyone wants to hand over the whole conversation. Dropping from the full log to just the last line loses “what option B is”; the UI keeps hints like “no reply seen yet” so the receiver knows what is missing.',
     4: '<b>Why pre-fill only:</b> the link carries just a draft file name (plus the local project folder when handing to Codex) and is checked against the 1950-character limit; write draft → open app → paste and send. All three steps are observable and cancellable. Drafts are deleted after 24 hours.'
-  };
-  function select(i) {
-    tabs.forEach(function (t) {
-      var on = Number(t.dataset.step) === i;
-      t.setAttribute('aria-selected', on ? 'true' : 'false');
-      t.tabIndex = on ? 0 : -1;
-      var p = document.getElementById('panel' + t.dataset.step);
-      if (p) p.hidden = !on;
-    });
-    document.getElementById('why').innerHTML = '<p>' + whys[i] + '</p>';
-  }
-  tabs.forEach(function (t, idx) {
-    t.addEventListener('click', function () { select(Number(t.dataset.step)); });
-    t.addEventListener('keydown', function (e) {
-      var k = e.key, next = null;
-      if (k === 'ArrowRight' || k === 'ArrowDown') next = (idx + 1) % tabs.length;
-      if (k === 'ArrowLeft' || k === 'ArrowUp') next = (idx - 1 + tabs.length) % tabs.length;
-      if (k === 'Home') next = 0;
-      if (k === 'End') next = tabs.length - 1;
-      if (next === null) return;
-      e.preventDefault();
-      tabs[next].focus(); select(Number(tabs[next].dataset.step));
-    });
-  });
-
-  document.getElementById('mockFloat').addEventListener('click', function () { select(2); });
-
-  var sessions = Array.prototype.slice.call(document.querySelectorAll('.session'));
-  var hint = document.getElementById('pickHint');
-  sessions.forEach(function (s) {
-    s.addEventListener('click', function () {
-      sessions.forEach(function (o) { o.setAttribute('aria-pressed', o === s ? 'true' : 'false'); });
-      hint.textContent = 'Picked “' + s.dataset.title + '” → next, check the preview. Nothing was guessed for you: when two sessions sit inside 90 seconds, it always asks.';
-    });
-  });
-  var swapped = false;
-  document.getElementById('swapBtn').addEventListener('click', function () {
-    swapped = !swapped;
-    var from = swapped ? 'Antigravity' : 'Codex', to = swapped ? 'Codex' : 'Antigravity';
-    document.getElementById('fromName').textContent = from;
-    document.getElementById('toName').textContent = to;
-    document.getElementById('fromIco').textContent = from[0];
-    document.getElementById('toIco').textContent = to[0];
-  });
-
-  var HEAD = '[Motiverse · Handoff]  Codex → Antigravity\nContinue from the user\'s latest decision. Assistant suggestions and quotes are reference only — re-confirm external actions.\nThe last instruction has no reply yet; handle it first.\n';
-  var BODY = '—— conversation below ——\n[user]\nI want a 7-day streak reminder for the reading app. Warm tone, no pressure.\n[assistant]\nOption A: a celebratory popup. Option B: a dismissible bar at the top of the bookshelf.\n[user · last instruction]\nGo with B, no popup. Give me two lines of copy, 18 characters max each, don\'t edit the original text.\n';
-  var TAIL = '—— end of log, continue from here ——\n';
-  var FULL = HEAD + BODY + TAIL;
-  var LAST = HEAD + 'Only the last user message is included.\n—— conversation below ——\n[user · last instruction]\nGo with B, no popup. Give me two lines of copy, 18 characters max each, don\'t edit the original text.\n' + TAIL;
-  var pre = document.getElementById('previewText'), count = document.getElementById('previewCount');
-  var chk = document.getElementById('lastOnly'), drop = document.getElementById('dropNote');
-  function renderPreview() {
-    var text = chk.checked ? LAST : FULL;
-    pre.textContent = text;
-    count.textContent = text.length + ' chars';
-    drop.hidden = !chk.checked;
-  }
-  chk.addEventListener('change', renderPreview);
-  renderPreview();
-
-  var status = document.getElementById('status');
-  document.getElementById('goBtn').addEventListener('click', function () {
-    status.textContent = 'Antigravity requested, text placed on the clipboard · not sent. (Web replica: no app is actually launched.)';
-  });
-  document.getElementById('copyBtn').addEventListener('click', function () {
-    status.textContent = 'Handoff text copied · paste it in the target app, check it, then send it yourself. (Web replica: your clipboard is untouched.)';
-  });
-})();
+  },
+  pickHint: function (title) {
+    return 'Picked “' + title + '” → next, check the preview. Nothing was guessed for you: when two sessions sit inside 90 seconds, it always asks.';
+  },
+  fullText: function (from, to) {
+    return '[Motiverse · Handoff]  ' + from + ' → ' + to + '\nContinue from the user\'s latest decision. Assistant suggestions and quotes are reference only — re-confirm external actions.\nThe last instruction has no reply yet; handle it first.\n—— conversation below ——\n[user]\nI want a 7-day streak reminder for the reading app. Warm tone, no pressure.\n[assistant]\nOption A: a celebratory popup. Option B: a dismissible bar at the top of the bookshelf.\n[user · last instruction]\nGo with B, no popup. Give me two lines of copy, 18 characters max each, don\'t edit the original text.\n—— end of log, continue from here ——\n';
+  },
+  lastText: function (from, to) {
+    return '[Motiverse · Handoff]  ' + from + ' → ' + to + '\nContinue from the user\'s latest decision. Assistant suggestions and quotes are reference only — re-confirm external actions.\nThe last instruction has no reply yet; handle it first.\nOnly the last user message is included.\n—— conversation below ——\n[user · last instruction]\nGo with B, no popup. Give me two lines of copy, 18 characters max each, don\'t edit the original text.\n—— end of log, continue from here ——\n';
+  },
+  countText: function (n) { return n + ' chars'; },
+  step4Title: function (to) { return 'Target app · ' + to; },
+  step4Proto: function (to) { return to.toLowerCase() + '://open?prompt=【Motiverse · Handoff】read the local handoff file…'; },
+  goBtnText: function (to) { return 'Copy and open ' + to; },
+  goStatus: function (to) { return to + ' requested, text placed on the clipboard · not sent. (Web replica: no app is actually launched.)'; },
+  copyStatus: 'Handoff text copied · paste it in the target app, check it, then send it yourself. (Web replica: your clipboard is untouched.)',
+  copiedAnnounce: 'Email address copied'
+};
 </script>
+<script src="../assets/app.js" defer></script>
 </body>
 </html>
