@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Terence Tan · AI Product Manager · Motiverse / Budget+</title>
-<meta name="description" content="Portfolio of Terence Tan: Motiverse (hand a stalled Agent session to another Agent), Budget+ (a budgeting app that charges each instalment payment against the month), and a few small things built along the way.">
+<meta name="description" content="Portfolio of Terence Tan: Motiverse (hand a stalled Agent session to another Agent), Budget+ (a budgeting app that charges each installment payment against the month), and a few small things built along the way.">
 <meta property="og:title" content="Terence Tan · AI Product Manager portfolio">
 <meta property="og:description" content="Motiverse · Budget+ · and a few small things I built myself.">
 <meta property="og:type" content="website">
@@ -254,7 +254,7 @@
     <p class="kicker"><span class="prompt">~ $</span> whoami</p>
     <h1 id="hero-name">Terence Tan</h1>
     <p class="hero__title">AI Product Manager · Shenzhen · 6 years in product</p>
-    <p class="lead">Over the last six months I built a few things myself: <strong>Motiverse</strong>, a Windows tool that hands a stalled Agent session over to another Agent, and <strong>Budget+</strong>, a budgeting app that charges every instalment payment against the current month — plus a few small tools I made while writing games.</p>
+    <p class="lead">Over the last six months I built a few things myself: <strong>Motiverse</strong>, a Windows tool that hands a stalled Agent session over to another Agent, and <strong>Budget+</strong>, a budgeting app that charges every installment payment against the current month — plus a few small tools I made while writing games.</p>
     <div class="acts">
       <a class="btn primary" href="#motiverse">See the work</a>
       <a class="btn" href="mailto:wherearemydream@foxmail.com">Email me</a>
@@ -404,14 +404,14 @@
   <!-- 3 Budget+ -->
   <section class="case" id="budget" aria-labelledby="bp-h">
     <p class="kicker"><span class="prompt">~ $</span> cat budget-plus.md</p>
-    <h2 id="bp-h">Charge every instalment payment against this month</h2>
-    <p class="lead" style="margin-top:18px">A bookkeeping app records an instalment as one lump expense. Budget+ charges <strong>each monthly payment against the current month</strong>, so “how much can I still spend” is finally the right number. Set the monthly budget first; every expense and every instalment recalculates what is left.</p>
+    <h2 id="bp-h">Charge every installment payment against this month</h2>
+    <p class="lead" style="margin-top:18px">A bookkeeping app records an installment as one lump expense. Budget+ charges <strong>each monthly payment against the current month</strong>, so “how much can I still spend” is finally the right number. Set the monthly budget first; every expense and every installment recalculates what is left.</p>
     <p class="meta-line"># Bookkeeping app · UniApp + Vue3 + Pinia · v1.0.0-alpha.7 · 2026</p>
     <p class="who"><b>My role:</b> product definition, trade-offs and acceptance; the code was written with AI assistance, the tests were run and verified by me.</p>
 
     <dl class="figs" aria-label="Hard numbers">
       <div><dt>113</dt><dd># automated tests, 6 test files</dd></div>
-      <div><dt>14</dt><dd># instalment ↔ budget bugs fixed (commit 9d8f6e2)</dd></div>
+      <div><dt>14</dt><dd># installment ↔ budget bugs fixed (commit 9d8f6e2)</dd></div>
       <div><dt>2</dt><dd># build targets: H5 / Android APK</dd></div>
       <div><dt>CI</dt><dd># GitHub Actions builds the signed APK</dd></div>
     </dl>
@@ -422,8 +422,8 @@
         <figcaption>Home: one question — how much is left this month</figcaption>
       </figure>
       <figure>
-        <img src="../assets/img/budget-installment.webp" width="540" height="960" alt="Budget+ instalments page: the monthly payment of each plan">
-        <figcaption>Instalments: each payment holds its part of the month</figcaption>
+        <img src="../assets/img/budget-installment.webp" width="540" height="960" alt="Budget+ installments page: the monthly payment of each plan">
+        <figcaption>Installments: each payment holds its part of the month</figcaption>
       </figure>
       <figure>
         <img src="../assets/img/budget-report.webp" width="540" height="960" alt="Budget+ report: monthly budget versus actual spend">
@@ -438,12 +438,12 @@
     <section class="takes" aria-labelledby="bp-takes-h">
       <h3 id="bp-takes-h">Three trade-offs I decided up front</h3>
       <div class="take">
-        <h4>Instalments enter the budget per payment</h4>
-        <p>A 12-month plan recorded as one big expense destroys the month. Budget+ makes each payment hold its own part of the month, and shows a live preview while adding a plan: daily spend, instalment share, the new payment, the total.</p>
+        <h4>Installments enter the budget per payment</h4>
+        <p>A 12-month plan recorded as one big expense destroys the month. Budget+ makes each payment hold its own part of the month, and shows a live preview while adding a plan: daily spend, installment share, the new payment, the total.</p>
       </div>
       <div class="take">
         <h4>Budget first</h4>
-        <p>Most bookkeeping apps record first and show later. Budget+ inverts it: set the monthly budget, and every expense and instalment deducts from it on the spot. The home screen answers exactly one question: how much is left this month.</p>
+        <p>Most bookkeeping apps record first and show later. Budget+ inverts it: set the monthly budget, and every expense and installment deducts from it on the spot. The home screen answers exactly one question: how much is left this month.</p>
       </div>
       <div class="take">
         <h4>Warn early, not after overspending</h4>
@@ -455,8 +455,8 @@
       <h3 id="bp-data-h">What you can verify</h3>
       <ul>
         <li>Tests: <code>npx vitest run</code> → 113 passing across 6 test files.</li>
-        <li>14 instalment ↔ budget linkage bugs fixed (commit <code>9d8f6e2</code>); GitHub Actions builds and signs the APK.</li>
-        <li>Scope: budget (monthly + category envelopes), expenses, instalments (due reminders, impact preview), reports, settings (period / threshold / export).</li>
+        <li>14 installment ↔ budget linkage bugs fixed (commit <code>9d8f6e2</code>); GitHub Actions builds and signs the APK.</li>
+        <li>Scope: budget (monthly + category envelopes), expenses, installments (due reminders, impact preview), reports, settings (period / threshold / export).</li>
       </ul>
       <p class="fine">The source repository is private: I can walk you through it or grant access. Screenshots are real app captures (H5 build, 390×844 viewport).</p>
     </section>
