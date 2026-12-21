@@ -1,20 +1,27 @@
-线上地址：**https://maxterence.github.io/portfolio/**
-
 # portfolio · 谭恩雨的作品集
 
-> 状态：**大纲评审中**（v0.2）。页面还没开始写。
+> 线上地址：**https://maxterence.github.io/portfolio/** （单页，2026-12-21 上线）
 
 | 文件 | 内容 |
 |---|---|
-| [`OUTLINE.md`](./OUTLINE.md) | **作品集大纲**（结构、要用的项目、待评审问题）|
+| [`index.html`](./index.html) | 作品集单页（Motiverse / Budget+ / prd-generator / 小东西 / 经历 / 简历 PDF）|
+| [`OUTLINE.md`](./OUTLINE.md) | 大纲 v0.2（结构、项目、评审结论）|
+| `assets/` | 截图与简历 PDF |
 
 本人：谭恩雨（Terence），产品经理 6 年，深圳 · 找 **AI 产品经理**（须 Agent 落地实战）岗位。
 
-## 评审方式
+## 页面结构
 
-- 直接开 issue 或 PR 提意见
-- 要改 `OUTLINE.md`：改完在文件末尾 `## 修改记录` 加一行 `- <你的名字> · <日期> · <改了什么>`
+1. Hero
+2. Motiverse（静态 + 4 步交互复刻）
+3. Budget+
+4. prd-generator
+5. 小东西（cloud-slingshot / naiwashin / pawtrail / tudou-jump / fanfan / merge-worker）
+6. 经历 + 简历 PDF 下载
+7. 联系（邮箱 + GitHub，**不放手机号**）
 
 ## 修改记录
 
-- Hermes · 2026-12-21 · 建库 + 大纲 v0.2
+- Hermes · 2026-12-21 · 建库 + 大纲 v0.1
+- Hermes · 2026-12-21 · 大纲 v0.2（按评审意见改）
+- Hermes · 2026-12-21 · 单页上线 + 截图/简历 PDF
