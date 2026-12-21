@@ -1,0 +1,645 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Terence Tan · AI Product Manager · Motiverse / Budget+</title>
+<meta name="description" content="Portfolio of Terence Tan: Motiverse (hand a stalled Agent session to another Agent), Budget+ (a budgeting app that charges each instalment payment against the month), and a few small things built along the way.">
+<meta property="og:title" content="Terence Tan · AI Product Manager portfolio">
+<meta property="og:description" content="Motiverse · Budget+ · and a few small things I built myself.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0a0f0b">
+<link rel="alternate" hreflang="zh-CN" href="../index.html">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%230a0f0b'/><text x='16' y='23' font-size='18' text-anchor='middle' fill='%236bff9e' font-family='monospace'>$</text></svg>">
+<style>
+  @font-face { font-family: "Martian Mono"; src: url("../assets/fonts/martian-mono-400.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+  @font-face { font-family: "Martian Mono"; src: url("../assets/fonts/martian-mono-500.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
+  @font-face { font-family: "Martian Mono"; src: url("../assets/fonts/martian-mono-700.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+
+  :root {
+    color-scheme: dark;
+    --paper: #0a0f0b;
+    --paper-2: #101710;
+    --paper-3: #172015;
+    --ink: #d9f6dd;
+    --ink-2: #a9d9ae;
+    --muted: #6e8f74;
+    --rule: #1e2a1e;
+    --rule-2: #2f422f;
+    --accent: #6bff9e;
+    --accent-ink: #06130a;
+    --accent-wash: #0f2a18;
+    --font: "Martian Mono", ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", "PingFang SC", "Microsoft YaHei", monospace;
+    --gap: 22px;
+  }
+  * { box-sizing: border-box; }
+  html, body { overflow-x: clip; }
+  html { scroll-behavior: smooth; scroll-padding-top: 62px; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font); font-size: 15px; line-height: 1.68; -webkit-font-smoothing: antialiased; font-variant-numeric: tabular-nums; }
+  a { color: var(--ink-2); text-decoration: underline dotted var(--rule-2); text-underline-offset: 3px; }
+  a:hover { color: var(--accent); text-decoration-color: var(--accent); }
+  img { max-width: 100%; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  .page { max-width: 1080px; margin: 0 auto; padding: 0 var(--gap) 88px; }
+  .prompt { color: var(--muted); }
+
+  /* ---------- nav ---------- */
+  .nav { position: sticky; top: 0; z-index: 30; background: rgba(10,15,11,.94); border-bottom: 1px solid var(--rule); }
+  .nav__in { display: flex; align-items: center; justify-content: space-between; gap: 16px; max-width: 1080px; margin: 0 auto; padding: 12px var(--gap); }
+  .nav__mark { color: var(--ink); text-decoration: none; white-space: nowrap; flex: none; font-size: 14px; }
+  .nav__mark .prompt { color: var(--accent); }
+  .nav__links { display: flex; gap: 16px; font-size: 13px; }
+  .nav__links a { white-space: nowrap; text-decoration: none; color: var(--muted); }
+  .nav__links a:hover { color: var(--accent); }
+  .nav__links a.lang { color: var(--accent); }
+  @media (max-width: 700px) {
+    .nav__links { gap: 13px; font-size: 12px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+    .nav__links::-webkit-scrollbar { display: none; }
+  }
+
+  /* ---------- type ---------- */
+  h1, h2, h3 { font-weight: 500; letter-spacing: -0.02em; line-height: 1.14; margin: 0; }
+  h1 { font-size: clamp(2.9rem, 9vw, 4.6rem); }
+  h2 { font-size: clamp(1.45rem, 2.6vw + .7rem, 2.2rem); }
+  h3 { font-size: 1.05rem; }
+  p { margin: 0; }
+  .kicker { font-size: 12.5px; color: var(--muted); margin: 0 0 16px; }
+  .kicker .prompt { color: var(--accent); }
+  .lead { font-size: clamp(1rem, .35vw + .95rem, 1.12rem); color: var(--ink-2); max-width: 46em; margin: 0 0 26px; }
+  .lead strong { color: var(--ink); font-weight: 700; }
+  .meta-line { font-size: 12.5px; color: var(--muted); margin: 0 0 14px; }
+  .who { font-size: 13px; color: var(--ink-2); margin: 0 0 26px; padding-left: 10px; border-left: 2px solid var(--accent); }
+  .who b { color: var(--accent); font-weight: 500; }
+
+  /* ---------- hero ---------- */
+  .hero { padding: 58px 0 42px; }
+  .hero h1 { margin: 10px 0 10px; color: var(--ink); }
+  .hero__title { font-size: clamp(1.05rem, 1.3vw, 1.3rem); color: var(--accent); margin: 0 0 20px; letter-spacing: 0; }
+  .acts { display: flex; gap: 12px; flex-wrap: wrap; margin: 0 0 38px; }
+  .figs { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); border-top: 1px solid var(--rule-2); border-bottom: 1px solid var(--rule); }
+  @media (min-width: 760px) { .figs { grid-template-columns: repeat(4, minmax(0,1fr)); } }
+  .figs div { padding: 16px 16px 16px 0; }
+  .figs div + div { border-left: 1px solid var(--rule); padding-left: 16px; }
+  .figs dt { font-size: clamp(1.5rem, 3vw, 2.05rem); font-weight: 400; line-height: 1.1; letter-spacing: -0.02em; }
+  .figs dd { margin: 6px 0 0; font-size: 12px; color: var(--muted); }
+
+  /* ---------- controls ---------- */
+  .btn { display: inline-block; font: inherit; font-size: 13.5px; padding: 10px 18px; border: 1px solid var(--ink-2); background: transparent; color: var(--ink-2); text-decoration: none; cursor: pointer; transition: background-color .12s steps(1), color .12s steps(1), border-color .12s steps(1); }
+  .btn:hover { background: var(--paper-3); color: var(--ink); border-color: var(--ink); }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+  .btn.primary:hover { background: var(--ink); border-color: var(--ink); }
+
+  /* ---------- sections ---------- */
+  .case { padding-top: 52px; margin-top: 52px; border-top: 1px solid var(--rule); }
+
+  /* ---------- motiverse case ---------- */
+  .layout { display: grid; gap: 30px; }
+  @media (min-width: 940px) { .layout { grid-template-columns: 380px minmax(0, 1fr); align-items: start; } }
+  figure.shot { margin: 0; }
+  figure.shot img { display: block; width: 100%; max-width: 380px; height: auto; border: 1px solid var(--rule-2); }
+  figure.shot figcaption { font-size: 12px; color: var(--muted); margin-top: 10px; max-width: 380px; }
+
+  .replica { border: 1px solid var(--rule-2); background: var(--paper-2); }
+  .replica__head { padding: 16px 18px 14px; border-bottom: 1px solid var(--rule); }
+  .replica__head .tag { font-size: 12px; color: var(--accent); margin: 0 0 6px; }
+  .replica__head h3 { font-size: clamp(1.1rem, 1.2vw + .85rem, 1.4rem); margin: 0 0 6px; }
+  .replica__head .note { font-size: 12px; color: var(--muted); }
+
+  .tabs { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); border-bottom: 1px solid var(--rule); }
+  @media (min-width: 720px) { .tabs { grid-template-columns: repeat(4, minmax(0,1fr)); } }
+  .tabs button { appearance: none; font: inherit; font-size: 13px; text-align: left; padding: 12px 14px; background: transparent; color: var(--muted); border: 0; border-right: 1px solid var(--rule); border-bottom: 1px solid var(--rule); cursor: pointer; }
+  .tabs button:nth-child(2n) { border-right: 0; }
+  .tabs button:nth-last-child(-n+2) { border-bottom: 0; }
+  @media (min-width: 720px) {
+    .tabs button { border-bottom: 0; }
+    .tabs button:nth-child(2n) { border-right: 1px solid var(--rule); }
+    .tabs button:last-child { border-right: 0; }
+  }
+  .tabs button .n { color: var(--rule-2); margin-right: 6px; }
+  .tabs button[aria-selected="true"] { background: var(--accent-wash); color: var(--ink); box-shadow: inset 0 2px 0 var(--accent); }
+  .tabs button[aria-selected="true"] .n { color: var(--accent); }
+  .tabs button:hover { color: var(--ink); }
+
+  .stage-wrap { padding: 18px; border-bottom: 1px solid var(--rule); }
+  .stage { border: 1px solid var(--rule); background: var(--paper); min-height: 292px; }
+  .stage__bar { display: flex; align-items: center; gap: 8px; padding: 9px 12px; border-bottom: 1px solid var(--rule); background: var(--paper-2); }
+  .dot { width: 7px; height: 7px; background: var(--rule-2); }
+  .stage__title { font-size: 12px; color: var(--muted); margin-left: 4px; }
+  .stage__body { padding: 16px; }
+
+  .mock-chat { display: grid; gap: 10px; max-width: 440px; }
+  .bubble { font-size: 12.5px; line-height: 1.6; padding: 8px 11px; border: 1px solid var(--rule); background: var(--paper-2); color: var(--ink-2); max-width: 90%; }
+  .bubble.user { justify-self: end; background: var(--accent-wash); border-color: var(--rule-2); color: var(--ink); }
+  .pill-zone { position: relative; margin-top: 18px; height: 104px; border: 1px dashed var(--rule-2); background: var(--paper-2); }
+  .pill-zone .hint { position: absolute; left: 12px; top: 10px; font-size: 11.5px; color: var(--muted); }
+  .floatpill { position: absolute; right: 12px; bottom: 14px; width: 208px; height: 58px; background: var(--paper-3); color: var(--ink); display: flex; align-items: center; gap: 10px; padding: 0 13px; border: 1px solid var(--accent); cursor: pointer; font: inherit; text-align: left; }
+  .floatpill:hover { background: var(--accent-wash); }
+  .floatpill .badge { width: 26px; height: 26px; background: var(--accent); display: grid; place-items: center; flex: none; }
+  .floatpill .t { display: block; font-size: 12px; font-weight: 500; line-height: 1.25; white-space: nowrap; }
+  .floatpill .s { display: block; font-size: 10px; color: var(--muted); line-height: 1.3; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  .route { display: flex; align-items: center; gap: 10px; font-size: 13.5px; margin-bottom: 12px; flex-wrap: wrap; color: var(--ink); }
+  .route .app { display: inline-flex; align-items: center; gap: 8px; }
+  .route .ico { width: 24px; height: 24px; display: grid; place-items: center; font-size: 12px; border: 1px solid var(--rule-2); color: var(--ink-2); }
+  .swap { appearance: none; border: 1px solid var(--rule-2); background: transparent; width: 26px; height: 26px; cursor: pointer; display: grid; place-items: center; font-size: 13px; color: var(--ink-2); font-family: var(--font); }
+  .swap:hover { border-color: var(--accent); color: var(--accent); }
+  .session-list { display: grid; gap: 8px; }
+  .session { appearance: none; font: inherit; font-size: 13px; text-align: left; width: 100%; display: flex; justify-content: space-between; gap: 12px; align-items: center; padding: 10px 12px; border: 1px solid var(--rule); background: transparent; color: var(--ink-2); cursor: pointer; }
+  .session:hover { background: var(--paper-2); color: var(--ink); }
+  .session[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-wash); color: var(--ink); }
+  .session .meta { font-size: 11.5px; color: var(--muted); white-space: nowrap; }
+  .rule-hint { font-size: 12px; color: var(--muted); margin: 12px 0 0; padding-left: 10px; border-left: 2px solid var(--rule-2); }
+
+  .preview-tools { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 10px; flex-wrap: wrap; }
+  .preview-tools label { font-size: 12.5px; display: inline-flex; align-items: center; gap: 7px; cursor: pointer; color: var(--ink-2); }
+  .preview-count { font-size: 11.5px; color: var(--muted); }
+  pre.preview { margin: 0; padding: 12px; background: var(--paper-2); border: 1px solid var(--rule); font-family: var(--font); font-size: 11px; line-height: 1.7; white-space: pre-wrap; word-break: break-word; color: var(--ink-2); max-height: 250px; overflow: auto; }
+  .drop-note { font-size: 11.5px; color: var(--accent); margin: 8px 0 0; }
+
+  .flow-steps { list-style: none; margin: 0 0 14px; padding: 0; display: grid; gap: 10px; }
+  .flow-steps li { display: grid; grid-template-columns: 18px minmax(0,1fr); gap: 8px; font-size: 12.5px; color: var(--ink-2); }
+  .flow-steps .idx { color: var(--accent); }
+  code { font-family: var(--font); font-size: 11.5px; background: var(--paper-3); color: var(--ink-2); padding: 1px 4px; word-break: break-all; }
+  .status { font-size: 12px; color: var(--muted); margin: 12px 0 0; min-height: 1.4em; }
+
+  .why { padding: 15px 18px 17px; font-size: 13px; color: var(--ink-2); background: var(--paper-2); }
+  .why p { max-width: 68ch; }
+  .why b { color: var(--ink); font-weight: 500; }
+
+  .takes { margin: 42px 0 0; display: grid; gap: 22px; }
+  .takes > h3 { margin: 0 0 4px; }
+  .take { display: grid; gap: 6px; }
+  @media (min-width: 720px) { .take { grid-template-columns: 180px minmax(0,1fr); gap: 22px; } }
+  .take h4 { margin: 0; font-size: 13.5px; font-weight: 500; color: var(--ink); }
+  .take p { color: var(--ink-2); font-size: 13.5px; max-width: 56em; }
+
+  .data { margin-top: 38px; padding-top: 20px; border-top: 1px solid var(--rule-2); }
+  .data ul { margin: 12px 0 0; padding: 0; list-style: none; display: grid; gap: 8px; font-size: 13.5px; color: var(--ink-2); }
+  .data li::before { content: "— "; color: var(--muted); }
+  .fine { font-size: 12px; color: var(--muted); margin-top: 20px; }
+
+  /* ---------- shots ---------- */
+  .shots { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 18px; margin: 36px 0 0; }
+  @media (min-width: 780px) { .shots { grid-template-columns: repeat(4, minmax(0,1fr)); } }
+  .shots figure { margin: 0; }
+  .shots img { display: block; width: 100%; height: auto; border: 1px solid var(--rule-2); }
+  .shots figcaption { font-size: 11.5px; color: var(--muted); margin-top: 8px; }
+
+  /* ---------- rows (small things) ---------- */
+  .rows { list-style: none; margin: 30px 0 0; padding: 0; border-top: 1px solid var(--rule-2); }
+  .rows li { display: grid; gap: 6px; padding: 16px 0; border-bottom: 1px solid var(--rule); }
+  @media (min-width: 820px) { .rows li { grid-template-columns: 190px minmax(0,1fr) 190px; gap: 20px; align-items: baseline; } }
+  .rows .name { font-size: 14px; color: var(--ink); }
+  .rows .desc { font-size: 13px; color: var(--ink-2); }
+  .rows .link { font-size: 12.5px; }
+  .rows .link a { text-decoration: none; color: var(--accent); }
+  .rows .link a:hover { text-decoration: underline; }
+  .rows .link .dim { color: var(--muted); }
+
+  /* ---------- table ---------- */
+  .table { width: 100%; border-collapse: collapse; font-size: 13.5px; margin: 26px 0 0; }
+  .table th, .table td { text-align: left; padding: 11px 12px 11px 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+  .table thead th { font-weight: 500; font-size: 12px; color: var(--muted); border-bottom: 1px solid var(--rule-2); }
+  .table tbody th { font-weight: 400; color: var(--ink); white-space: nowrap; }
+  .table td { color: var(--ink-2); }
+  @media (max-width: 700px) {
+    .table thead { display: none; }
+    .table tr { display: block; padding: 12px 0; border-bottom: 1px solid var(--rule); }
+    .table th, .table td { display: block; border: 0; padding: 2px 0; }
+    .table tbody th { white-space: normal; }
+    .table td::before { content: "// " attr(data-label) "："; color: var(--muted); font-size: 12px; }
+  }
+
+  /* ---------- contact ---------- */
+  .reach { margin: 24px 0 0; display: grid; gap: 10px; font-size: 14px; }
+  .reach div { display: grid; gap: 2px; }
+  @media (min-width: 640px) { .reach div { grid-template-columns: 96px minmax(0,1fr); gap: 16px; align-items: baseline; } }
+  .reach dt { font-size: 12px; color: var(--muted); }
+  .reach dd { margin: 0; }
+  .reach dd a { color: var(--accent); text-decoration: none; border-bottom: 1px dotted var(--rule-2); }
+  .reach dd a:hover { border-bottom-color: var(--accent); }
+
+  .foot { border-top: 1px solid var(--rule); padding: 26px 0 48px; font-size: 12px; color: var(--muted); }
+  .foot p { margin: 0 0 6px; }
+  .foot a { color: var(--muted); }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .stage__body { animation: fade .2s ease-out; }
+    @keyframes fade { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: none; } }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav__in">
+    <a class="nav__mark" href="#top">~/portfolio <span class="prompt">$</span></a>
+    <nav class="nav__links" aria-label="Page sections">
+      <a href="#motiverse">./motiverse</a>
+      <a href="#budget">./budget</a>
+      <a href="#more">./more</a>
+      <a href="#path">./path</a>
+      <a href="#contact">./contact</a>
+      <a class="lang" href="../index.html" hreflang="zh-CN">中文</a>
+    </nav>
+  </div>
+</header>
+
+<main class="page" id="top">
+
+  <!-- 1 Hero -->
+  <section class="hero" aria-labelledby="hero-name">
+    <p class="kicker"><span class="prompt">~ $</span> whoami</p>
+    <h1 id="hero-name">Terence Tan</h1>
+    <p class="hero__title">AI Product Manager · Shenzhen · 6 years in product</p>
+    <p class="lead">Over the last six months I built a few things myself: <strong>Motiverse</strong>, a Windows tool that hands a stalled Agent session over to another Agent, and <strong>Budget+</strong>, a budgeting app that charges every instalment payment against the current month — plus a few small tools I made while writing games.</p>
+    <div class="acts">
+      <a class="btn primary" href="#motiverse">See the work</a>
+      <a class="btn" href="mailto:wherearemydream@foxmail.com">Email me</a>
+    </div>
+    <dl class="figs">
+      <div><dt>6</dt><dd># years in product, 6 companies</dd></div>
+      <div><dt>3</dt><dd># AI projects built myself</dd></div>
+      <div><dt>113</dt><dd># automated tests (Budget+)</dd></div>
+      <div><dt>1800+</dt><dd># lines of C# (Motiverse)</dd></div>
+    </dl>
+  </section>
+
+  <!-- 2 Motiverse -->
+  <section class="case" id="motiverse" aria-labelledby="mv-h">
+    <p class="kicker"><span class="prompt">~ $</span> cat motiverse.md</p>
+    <h2 id="mv-h">Hand a stalled Agent session to another Agent</h2>
+    <p class="lead" style="margin-top:18px">When you run out of quota in Codex or Antigravity, want to switch models, or simply continue in another Agent, Motiverse condenses your latest local session into a handoff text you can <strong>check and trim</strong>, then pre-fills it into the target app — the final send is still yours.</p>
+    <p class="meta-line"># Windows desktop tool · v0.1 · Dec 2026 · C# / WPF · .NET Framework 4.8 · no third-party dependencies</p>
+    <p class="who"><b>My role:</b> product definition, trade-offs and acceptance; the code was written with AI assistance, the tests were run and verified by me.</p>
+
+    <div class="layout">
+      <figure class="shot">
+        <img src="../assets/img/motiverse-demo.png" width="644" height="680" alt="Motiverse main window: Codex to Antigravity at the top with a direction toggle, the source session list in the middle, the handoff text in the preview pane, and Copy only / Go to Antigravity at the bottom.">
+        <figcaption>v0.1 main window. The preview pane is the handoff text that gets copied; the screenshot shows the built-in sample, “7-day reading reminder”.</figcaption>
+      </figure>
+
+      <div>
+        <div class="replica" id="replica">
+          <div class="replica__head">
+            <p class="tag">Interactive replica · 4 steps</p>
+            <h3>What actually happens in one handoff</h3>
+            <p class="note">UI and copy taken from the 16 Dec 2026 Windows demo. This is a web replica — nothing runs live and no app is opened.</p>
+          </div>
+
+          <div class="tabs" role="tablist" aria-label="Four steps of a handoff">
+            <button role="tab" id="tab1" aria-controls="panel1" aria-selected="true" data-step="1"><span class="n">1</span>Floating button</button>
+            <button role="tab" id="tab2" aria-controls="panel2" aria-selected="false" tabindex="-1" data-step="2"><span class="n">2</span>Pick session</button>
+            <button role="tab" id="tab3" aria-controls="panel3" aria-selected="false" tabindex="-1" data-step="3"><span class="n">3</span>Preview</button>
+            <button role="tab" id="tab4" aria-controls="panel4" aria-selected="false" tabindex="-1" data-step="4"><span class="n">4</span>Hand off</button>
+          </div>
+
+          <div class="stage-wrap">
+            <div class="stage" id="panel1" role="tabpanel" aria-labelledby="tab1">
+              <div class="stage__bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="stage__title">Codex · 7-day reading reminder</span></div>
+              <div class="stage__body">
+                <div class="mock-chat">
+                  <div class="bubble user">I want a 7-day streak reminder for the reading app. Warm tone, no pressure.</div>
+                  <div class="bubble">Option A: a celebratory popup. Option B: a dismissible bar at the top of the bookshelf.</div>
+                  <div class="bubble user">Go with B, no popup. Give me two lines of copy, 18 characters max each, don’t edit the original text.</div>
+                </div>
+                <div class="pill-zone">
+                  <span class="hint">The only thing that stays on screen: a floating button that sits on top, never steals focus, and can be dragged.</span>
+                  <button class="floatpill" type="button" id="mockFloat" aria-label="Floating button: hand the current Codex session to Antigravity">
+                    <span class="badge" aria-hidden="true">
+                      <svg width="16" height="11" viewBox="0 0 18 10" fill="none"><path d="M0 10 L4 0 L9 7 L14 0 L18 10" stroke="#06130a" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg>
+                    </span>
+                    <span><span class="t">Hand off → Antigravity</span><span class="s">Codex · 7-day reading reminder</span></span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="stage" id="panel2" role="tabpanel" aria-labelledby="tab2" hidden>
+              <div class="stage__bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="stage__title">Pick the source session</span></div>
+              <div class="stage__body">
+                <div class="route">
+                  <span class="app"><span class="ico" id="fromIco">C</span><span id="fromName">Codex</span></span>
+                  <button class="swap" type="button" id="swapBtn" aria-label="Swap handoff direction">⇄</button>
+                  <span class="app"><span class="ico" id="toIco">A</span><span id="toName">Antigravity</span></span>
+                </div>
+                <div class="session-list" id="sessions">
+                  <button class="session" type="button" aria-pressed="false" data-title="7-day reading reminder"><span class="name">7-day reading reminder</span><span class="meta">just now · E:\demo\reading</span></button>
+                  <button class="session" type="button" aria-pressed="false" data-title="Membership page redesign"><span class="name">Membership page redesign</span><span class="meta">42s ago · E:\demo\member</span></button>
+                  <button class="session" type="button" aria-pressed="false" data-title="Research: membership pricing"><span class="name">Research: membership pricing</span><span class="meta">6m ago · E:\demo\research</span></button>
+                </div>
+                <p class="rule-hint" id="pickHint">The two newest sessions are 42 seconds apart (&lt; 90 s), so the app will not auto-pick — it asks you. In a folder running research and PRD in parallel, picking the wrong one costs more than one extra click.</p>
+              </div>
+            </div>
+
+            <div class="stage" id="panel3" role="tabpanel" aria-labelledby="tab3" hidden>
+              <div class="stage__bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="stage__title">Handoff preview (editable)</span></div>
+              <div class="stage__body">
+                <div class="preview-tools">
+                  <label><input type="checkbox" id="lastOnly"> Last instruction only</label>
+                  <span class="preview-count" id="previewCount" aria-live="polite"></span>
+                </div>
+                <pre class="preview" id="previewText"></pre>
+                <p class="drop-note" id="dropNote" hidden>Option A and the earlier turn are gone: the receiver only knows “use B, no popup, two lines ≤18 chars” — it does not know what B is and will ask you first.</p>
+              </div>
+            </div>
+
+            <div class="stage" id="panel4" role="tabpanel" aria-labelledby="tab4" hidden>
+              <div class="stage__bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="stage__title">Target app · Antigravity</span></div>
+              <div class="stage__body">
+                <ol class="flow-steps">
+                  <li><span class="idx">1</span><span>Writes a draft on your machine: <code>%LocalAppData%\Motiverse\Drafts\motiverse-draft-9f3c….md</code>, cleaned up after 24 hours.</span></li>
+                  <li><span class="idx">2</span><span>Opens the target app with a short pre-filled instruction: <code>antigravity://open?prompt=【Motiverse · Handoff】read the local handoff file…</code>. The body never enters the link; past 1950 characters it falls back to copy-only.</span></li>
+                  <li><span class="idx">3</span><span>You pick the project in Antigravity, start a new chat, <b>Ctrl+V</b>, check it, and press send yourself.</span></li>
+                </ol>
+                <div class="acts">
+                  <button class="btn primary" type="button" id="goBtn">Copy and open Antigravity</button>
+                  <button class="btn" type="button" id="copyBtn">Copy only</button>
+                </div>
+                <p class="status" id="status" aria-live="polite"></p>
+              </div>
+            </div>
+
+            <div class="why" id="why" aria-live="polite"><p><b>Why a floating button first, not a global hotkey:</b> hotkeys get taken by other software (the trial notes say: if it is taken, double-click the tray icon). A floating button that stays on top, never steals focus and can be dragged keeps the main scene inside the original app — the switch is a single action in the middle.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <dl class="figs" style="margin-top:38px" aria-label="Hard numbers">
+      <div><dt>1,825</dt><dd># lines of C# / WPF</dd></div>
+      <div><dt>66</dt><dd># assertions, 6 test files</dd></div>
+      <div><dt>3</dt><dd># docs (design, trial notes, README)</dd></div>
+      <div><dt>23,600</dt><dd># character handoff budget; overflow is marked</dd></div>
+    </dl>
+
+    <section class="takes" aria-labelledby="mv-takes-h">
+      <h3 id="mv-takes-h">Three trade-offs I decided up front</h3>
+      <div class="take">
+        <h4>Pre-fill, never send</h4>
+        <p>One extra Ctrl+V buys you the guarantee that unchecked text, or a wrong session, never gets sent on its own. The target app keeps its own account, permissions and subscription. The protocol link carries only a directory and a draft pointer; the body stays local.</p>
+      </div>
+      <div class="take">
+        <h4>Never guess the session from “most recent”</h4>
+        <p>The newest session is auto-selected only if it is under 2 hours old and at least 90 seconds newer than the second one; otherwise the candidates are laid out for you. Sessions are distinguished by app, working directory and session id; the foreground window is only used for ordering.</p>
+      </div>
+      <div class="take">
+        <h4>Rather say what is missing</h4>
+        <p>It only reads text already saved on disk: no hooks installed, no config edits in either app, no always-on model calls. The un-saved last line, attachments and tool states will be missing, and the preview says “no reply seen yet”; secrets are masked by regex and drafts are deleted after 24 hours.</p>
+      </div>
+    </section>
+
+    <section class="data" aria-labelledby="mv-data-h">
+      <h3 id="mv-data-h">What you can verify</h3>
+      <ul>
+        <li>Source: 10 <code>.cs</code> files + 1 <code>Window.xaml</code> under <code>src/</code> (about 1,825 lines); 6 test suites, 66 assertions, one command: <code>./build.ps1 -Test</code>.</li>
+        <li>Design doc 8.9 KB (three product routes compared, six acceptance scenarios) plus trial notes and README. Limits: Windows only, Codex ⇄ Antigravity only, text only.</li>
+      </ul>
+      <p class="fine">A solo demo for my own use: no users, no deployment; screenshots and sample data are synthetic.</p>
+    </section>
+  </section>
+
+  <!-- 3 Budget+ -->
+  <section class="case" id="budget" aria-labelledby="bp-h">
+    <p class="kicker"><span class="prompt">~ $</span> cat budget-plus.md</p>
+    <h2 id="bp-h">Charge every instalment payment against this month</h2>
+    <p class="lead" style="margin-top:18px">A bookkeeping app records an instalment as one lump expense. Budget+ charges <strong>each monthly payment against the current month</strong>, so “how much can I still spend” is finally the right number. Set the monthly budget first; every expense and every instalment recalculates what is left.</p>
+    <p class="meta-line"># Bookkeeping app · UniApp + Vue3 + Pinia · v1.0.0-alpha.7 · 2026</p>
+    <p class="who"><b>My role:</b> product definition, trade-offs and acceptance; the code was written with AI assistance, the tests were run and verified by me.</p>
+
+    <dl class="figs" aria-label="Hard numbers">
+      <div><dt>113</dt><dd># automated tests, 6 test files</dd></div>
+      <div><dt>14</dt><dd># instalment ↔ budget bugs fixed (commit 9d8f6e2)</dd></div>
+      <div><dt>2</dt><dd># build targets: H5 / Android APK</dd></div>
+      <div><dt>CI</dt><dd># GitHub Actions builds the signed APK</dd></div>
+    </dl>
+
+    <div class="shots">
+      <figure>
+        <img src="../assets/img/budget-home.webp" width="540" height="960" alt="Budget+ home: monthly budget, percentage used, what is left, category progress">
+        <figcaption>Home: one question — how much is left this month</figcaption>
+      </figure>
+      <figure>
+        <img src="../assets/img/budget-installment.webp" width="540" height="960" alt="Budget+ instalments page: the monthly payment of each plan">
+        <figcaption>Instalments: each payment holds its part of the month</figcaption>
+      </figure>
+      <figure>
+        <img src="../assets/img/budget-report.webp" width="540" height="960" alt="Budget+ report: monthly budget versus actual spend">
+        <figcaption>Report: budget vs actual</figcaption>
+      </figure>
+      <figure>
+        <img src="../assets/img/budget-add.webp" width="540" height="960" alt="Budget+ add entry: amount and category">
+        <figcaption>Add an entry: pick a category and you are done</figcaption>
+      </figure>
+    </div>
+
+    <section class="takes" aria-labelledby="bp-takes-h">
+      <h3 id="bp-takes-h">Three trade-offs I decided up front</h3>
+      <div class="take">
+        <h4>Instalments enter the budget per payment</h4>
+        <p>A 12-month plan recorded as one big expense destroys the month. Budget+ makes each payment hold its own part of the month, and shows a live preview while adding a plan: daily spend, instalment share, the new payment, the total.</p>
+      </div>
+      <div class="take">
+        <h4>Budget first</h4>
+        <p>Most bookkeeping apps record first and show later. Budget+ inverts it: set the monthly budget, and every expense and instalment deducts from it on the spot. The home screen answers exactly one question: how much is left this month.</p>
+      </div>
+      <div class="take">
+        <h4>Warn early, not after overspending</h4>
+        <p>Alerts fire at 80% and 100%, with the threshold adjustable from 50% to 100%; a reminder arrives 3 days before each payment. Budget period can be monthly or weekly, with a configurable reset day.</p>
+      </div>
+    </section>
+
+    <section class="data" aria-labelledby="bp-data-h">
+      <h3 id="bp-data-h">What you can verify</h3>
+      <ul>
+        <li>Tests: <code>npx vitest run</code> → 113 passing across 6 test files.</li>
+        <li>14 instalment ↔ budget linkage bugs fixed (commit <code>9d8f6e2</code>); GitHub Actions builds and signs the APK.</li>
+        <li>Scope: budget (monthly + category envelopes), expenses, instalments (due reminders, impact preview), reports, settings (period / threshold / export).</li>
+      </ul>
+      <p class="fine">The source repository is private: I can walk you through it or grant access. Screenshots are real app captures (H5 build, 390×844 viewport).</p>
+    </section>
+  </section>
+
+  <!-- 4 Small things -->
+  <section class="case" id="more" aria-labelledby="more-h">
+    <p class="kicker"><span class="prompt">~ $</span> ls ./more</p>
+    <h2 id="more-h">Four small things I made along the way</h2>
+    <p class="lead" style="margin-top:18px">Not the headline of this portfolio, but they are the part I built with my own hands: from a TypeScript engine to a 29 KB single-file game. Each one carries numbers you can check.</p>
+    <p class="who"><b>My role:</b> again product definition, trade-offs and acceptance; code written with AI assistance, tests run and verified by me.</p>
+
+    <ul class="rows">
+      <li>
+        <span class="name">prd-generator</span>
+        <span class="desc">Turns one sentence of requirement into a structured PRD draft (context, users, scope, flows, acceptance). H5 demo + WeChat mini program, 15 commits.</span>
+        <span class="link"><a href="https://maxterence.github.io/prd-generator-demo/" target="_blank" rel="noopener">Open the demo ↗</a></span>
+      </li>
+      <li>
+        <span class="name">cloud-slingshot</span>
+        <span class="desc">A slingshot game in TypeScript: 27 K characters of engine + 13 K design doc + 2 test files.</span>
+        <span class="link"><a href="https://cloud-slingshott.vercel.app" target="_blank" rel="noopener">cloud-slingshott.vercel.app ↗</a></span>
+      </li>
+      <li>
+        <span class="name">naiwashin</span>
+        <span class="desc">A 3D stealth game in three.js. Fixed a wall in the air on the bridge: the sea-fall guard mistook the bridge underside for out-of-map; with a bridge check it behaves (commit <code>adc836e</code>).</span>
+        <span class="link"><span class="dim">private · walkthrough on request</span></span>
+      </li>
+      <li>
+        <span class="name">tudou-jump</span>
+        <span class="desc">Potato Jump: a 29 KB single-file auto-jumper with four platform types and cat-treat items (a treat boosts the jump, a can pays bonus points).</span>
+        <span class="link"><a href="https://maxterence.github.io/tudou-jump/" target="_blank" rel="noopener">maxterence.github.io/tudou-jump ↗</a></span>
+      </li>
+    </ul>
+  </section>
+
+  <!-- 5 Experience -->
+  <section class="case" id="path" aria-labelledby="path-h">
+    <p class="kicker"><span class="prompt">~ $</span> cat experience.log</p>
+    <h2 id="path-h">Six years, six companies</h2>
+    <table class="table">
+      <caption style="position:absolute;left:-9999px">Work history, July 2020 to December 2026</caption>
+      <thead>
+        <tr><th scope="col">Period</th><th scope="col">Company</th><th scope="col">Role</th><th scope="col">What I did</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">2026.06 – 2026.12</th>
+          <td>一群科技 (Yiqun Tech)</td>
+          <td>Product Manager</td>
+          <td data-label="What I did">Casual-social gaming companion app for overseas markets, involved from 0 to 1</td>
+        </tr>
+        <tr>
+          <th scope="row">2025.11 – 2026.01</th>
+          <td>深圳市敢敢互娱科技 (Gangan Interactive)</td>
+          <td>Product Manager</td>
+          <td data-label="What I did">Heyo Chat, a MENA voice-chat room app; competitor analysis, badge feature, CP module</td>
+        </tr>
+        <tr>
+          <th scope="row">2025.03 – 2025.09</th>
+          <td>阅途文化集团 (Yuetu Culture Group)</td>
+          <td>Product Manager</td>
+          <td data-label="What I did">University library activity platform (Web / H5 / mini program); an online reading product from 0 to 1</td>
+        </tr>
+        <tr>
+          <th scope="row">2023.10 – 2024.12</th>
+          <td>广州中教智学技术 (Zhongjiao Zhixue)</td>
+          <td>Product Manager</td>
+          <td data-label="What I did">Online-education livestreaming platform; interactive features lifted view rate by 13% and course conversion by 8%</td>
+        </tr>
+        <tr>
+          <th scope="row">2022.05 – 2023.08</th>
+          <td>广州光点信息科技 (Guangdian Info Tech)</td>
+          <td>Product Manager</td>
+          <td data-label="What I did">A wind-power data portal and its data-entry system</td>
+        </tr>
+        <tr>
+          <th scope="row">2020.07 – 2022.04</th>
+          <td>广州艾媒数聚信息咨询 (iiMedia Data)</td>
+          <td>Product Associate</td>
+          <td data-label="What I did">iiMedia data centre (Web + H5); internal CRM from 0 to 1</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- 6 Contact -->
+  <section class="case" id="contact" aria-labelledby="contact-h">
+    <p class="kicker"><span class="prompt">~ $</span> cat contact.txt</p>
+    <h2 id="contact-h">Email me, or look at GitHub</h2>
+    <dl class="reach">
+      <div><dt>mail</dt><dd><a href="mailto:wherearemydream@foxmail.com">wherearemydream@foxmail.com</a></dd></div>
+      <div><dt>github</dt><dd><a href="https://github.com/maxterence" target="_blank" rel="noopener">github.com/maxterence</a></dd></div>
+      <div><dt>city</dt><dd>Shenzhen</dd></div>
+    </dl>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="page" style="padding:0 var(--gap)">
+    <p># Terence Tan · December 2026 · Shenzhen · <a href="../index.html" hreflang="zh-CN">中文版</a></p>
+    <p># The Motiverse block is a web replica, not a live run; Budget+ screenshots are real captures (H5 build, 390×844 viewport).</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
+  var whys = {
+    1: '<b>Why a floating button first, not a global hotkey:</b> hotkeys get taken by other software (the trial notes say: if it is taken, double-click the tray icon). A floating button that stays on top, never steals focus and can be dragged keeps the main scene inside the original app — the switch is a single action in the middle.',
+    2: '<b>Why 90 seconds:</b> auto-selection only looks at whether the newest session is under 2 hours old and more than 90 seconds newer than the second one; otherwise the candidates are laid out. One extra click beats mixing research context into a PRD handoff.',
+    3: '<b>Why offer “last instruction only”:</b> not everyone wants to hand over the whole conversation. Dropping from the full log to just the last line loses “what option B is”; the UI keeps hints like “no reply seen yet” so the receiver knows what is missing.',
+    4: '<b>Why pre-fill only:</b> the link carries just a draft file name (plus the local project folder when handing to Codex) and is checked against the 1950-character limit; write draft → open app → paste and send. All three steps are observable and cancellable. Drafts are deleted after 24 hours.'
+  };
+  function select(i) {
+    tabs.forEach(function (t) {
+      var on = Number(t.dataset.step) === i;
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.tabIndex = on ? 0 : -1;
+      var p = document.getElementById('panel' + t.dataset.step);
+      if (p) p.hidden = !on;
+    });
+    document.getElementById('why').innerHTML = '<p>' + whys[i] + '</p>';
+  }
+  tabs.forEach(function (t, idx) {
+    t.addEventListener('click', function () { select(Number(t.dataset.step)); });
+    t.addEventListener('keydown', function (e) {
+      var k = e.key, next = null;
+      if (k === 'ArrowRight' || k === 'ArrowDown') next = (idx + 1) % tabs.length;
+      if (k === 'ArrowLeft' || k === 'ArrowUp') next = (idx - 1 + tabs.length) % tabs.length;
+      if (k === 'Home') next = 0;
+      if (k === 'End') next = tabs.length - 1;
+      if (next === null) return;
+      e.preventDefault();
+      tabs[next].focus(); select(Number(tabs[next].dataset.step));
+    });
+  });
+
+  document.getElementById('mockFloat').addEventListener('click', function () { select(2); });
+
+  var sessions = Array.prototype.slice.call(document.querySelectorAll('.session'));
+  var hint = document.getElementById('pickHint');
+  sessions.forEach(function (s) {
+    s.addEventListener('click', function () {
+      sessions.forEach(function (o) { o.setAttribute('aria-pressed', o === s ? 'true' : 'false'); });
+      hint.textContent = 'Picked “' + s.dataset.title + '” → next, check the preview. Nothing was guessed for you: when two sessions sit inside 90 seconds, it always asks.';
+    });
+  });
+  var swapped = false;
+  document.getElementById('swapBtn').addEventListener('click', function () {
+    swapped = !swapped;
+    var from = swapped ? 'Antigravity' : 'Codex', to = swapped ? 'Codex' : 'Antigravity';
+    document.getElementById('fromName').textContent = from;
+    document.getElementById('toName').textContent = to;
+    document.getElementById('fromIco').textContent = from[0];
+    document.getElementById('toIco').textContent = to[0];
+  });
+
+  var HEAD = '[Motiverse · Handoff]  Codex → Antigravity\nContinue from the user\'s latest decision. Assistant suggestions and quotes are reference only — re-confirm external actions.\nThe last instruction has no reply yet; handle it first.\n';
+  var BODY = '—— conversation below ——\n[user]\nI want a 7-day streak reminder for the reading app. Warm tone, no pressure.\n[assistant]\nOption A: a celebratory popup. Option B: a dismissible bar at the top of the bookshelf.\n[user · last instruction]\nGo with B, no popup. Give me two lines of copy, 18 characters max each, don\'t edit the original text.\n';
+  var TAIL = '—— end of log, continue from here ——\n';
+  var FULL = HEAD + BODY + TAIL;
+  var LAST = HEAD + 'Only the last user message is included.\n—— conversation below ——\n[user · last instruction]\nGo with B, no popup. Give me two lines of copy, 18 characters max each, don\'t edit the original text.\n' + TAIL;
+  var pre = document.getElementById('previewText'), count = document.getElementById('previewCount');
+  var chk = document.getElementById('lastOnly'), drop = document.getElementById('dropNote');
+  function renderPreview() {
+    var text = chk.checked ? LAST : FULL;
+    pre.textContent = text;
+    count.textContent = text.length + ' chars';
+    drop.hidden = !chk.checked;
+  }
+  chk.addEventListener('change', renderPreview);
+  renderPreview();
+
+  var status = document.getElementById('status');
+  document.getElementById('goBtn').addEventListener('click', function () {
+    status.textContent = 'Antigravity requested, text placed on the clipboard · not sent. (Web replica: no app is actually launched.)';
+  });
+  document.getElementById('copyBtn').addEventListener('click', function () {
+    status.textContent = 'Handoff text copied · paste it in the target app, check it, then send it yourself. (Web replica: your clipboard is untouched.)';
+  });
+})();
+</script>
+</body>
+</html>
