@@ -3,12 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>谭恩雨 · 产品经理 · Motiverse / Budget+</title>
+<title>谭恩雨 · AI 产品经理 · Motiverse / Budget+</title>
 <meta name="description" content="谭恩雨的作品集：Motiverse（把停下的 Agent 会话交给另一个 Agent 接着做）、Budget+（预算制记账 App），以及几个自己动手做的小东西。">
-<meta property="og:title" content="谭恩雨 · 产品经理作品集">
-<meta property="og:description" content="Motiverse · Budget+ · prd-generator · 以及几个自己动手做的小东西。">
+<meta property="og:title" content="谭恩雨 · AI 产品经理作品集">
+<meta property="og:description" content="Motiverse · Budget+ · 以及几个自己动手做的小东西。">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#0a0f0b">
+<link rel="alternate" hreflang="en" href="en/index.html">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%230a0f0b'/><text x='16' y='23' font-size='18' text-anchor='middle' fill='%236bff9e' font-family='monospace'>$</text></svg>">
 <style>
   @font-face { font-family: "Martian Mono"; src: url("assets/fonts/martian-mono-400.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
@@ -51,6 +52,7 @@
   .nav__links { display: flex; gap: 16px; font-size: 13px; }
   .nav__links a { white-space: nowrap; text-decoration: none; color: var(--muted); }
   .nav__links a:hover { color: var(--accent); }
+  .nav__links a.lang { color: var(--accent); }
   @media (max-width: 700px) {
     .nav__links { gap: 13px; font-size: 12px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
     .nav__links::-webkit-scrollbar { display: none; }
@@ -58,7 +60,7 @@
 
   /* ---------- type ---------- */
   h1, h2, h3 { font-weight: 500; letter-spacing: -0.02em; line-height: 1.14; margin: 0; }
-  h1 { font-size: clamp(2.4rem, 7vw, 3.75rem); }
+  h1 { font-size: clamp(2.9rem, 9vw, 4.6rem); }
   h2 { font-size: clamp(1.45rem, 2.6vw + .7rem, 2.2rem); }
   h3 { font-size: 1.05rem; }
   p { margin: 0; }
@@ -66,14 +68,15 @@
   .kicker .prompt { color: var(--accent); }
   .lead { font-size: clamp(1rem, .35vw + .95rem, 1.12rem); color: var(--ink-2); max-width: 46em; margin: 0 0 26px; }
   .lead strong { color: var(--ink); font-weight: 700; }
-  .meta-line { font-size: 12.5px; color: var(--muted); margin: 0 0 26px; }
+  .meta-line { font-size: 12.5px; color: var(--muted); margin: 0 0 14px; }
+  .who { font-size: 13px; color: var(--ink-2); margin: 0 0 26px; padding-left: 10px; border-left: 2px solid var(--accent); }
+  .who b { color: var(--accent); font-weight: 500; }
 
   /* ---------- hero ---------- */
-  .hero { padding: 60px 0 46px; }
-  .hero h1 { margin: 12px 0 18px; }
-  .hero__role { font-size: 1rem; color: var(--ink-2); margin: 0 0 24px; }
-  .hero__role strong { color: var(--accent); font-weight: 500; }
-  .acts { display: flex; gap: 12px; flex-wrap: wrap; margin: 0 0 40px; }
+  .hero { padding: 58px 0 42px; }
+  .hero h1 { margin: 10px 0 10px; color: var(--ink); }
+  .hero__title { font-size: clamp(1.05rem, 1.3vw, 1.3rem); color: var(--accent); margin: 0 0 20px; letter-spacing: 0; }
+  .acts { display: flex; gap: 12px; flex-wrap: wrap; margin: 0 0 38px; }
   .figs { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); border-top: 1px solid var(--rule-2); border-bottom: 1px solid var(--rule); }
   @media (min-width: 760px) { .figs { grid-template-columns: repeat(4, minmax(0,1fr)); } }
   .figs div { padding: 16px 16px 16px 0; }
@@ -219,6 +222,7 @@
 
   .foot { border-top: 1px solid var(--rule); padding: 26px 0 48px; font-size: 12px; color: var(--muted); }
   .foot p { margin: 0 0 6px; }
+  .foot a { color: var(--muted); }
 
   @media (prefers-reduced-motion: no-preference) {
     .stage__body { animation: fade .2s ease-out; }
@@ -235,10 +239,10 @@
     <nav class="nav__links" aria-label="页面导航">
       <a href="#motiverse">./motiverse</a>
       <a href="#budget">./budget</a>
-      <a href="#prd">./prd</a>
       <a href="#more">./more</a>
       <a href="#path">./path</a>
       <a href="#contact">./contact</a>
+      <a class="lang" href="en/index.html" hreflang="en">EN</a>
     </nav>
   </div>
 </header>
@@ -249,8 +253,8 @@
   <section class="hero" aria-labelledby="hero-name">
     <p class="kicker"><span class="prompt">~ $</span> whoami</p>
     <h1 id="hero-name">谭恩雨</h1>
-    <p class="lead">六年产品经理。最近半年自己动手做了几个东西：一个把停下的 Agent 会话交给另一个 Agent 接着做的 Windows 工具（<strong>Motiverse</strong>）、一个把分期还款算进当月预算的记账 App（<strong>Budget+</strong>），还有几个写游戏时顺手留下的小工具。</p>
-    <p class="hero__role"><span class="prompt">~ $</span> open --role <strong>"AI 产品经理"</strong> --focus agent --city 深圳</p>
+    <p class="hero__title">AI 产品经理 · 深圳 · 6 年产品经验</p>
+    <p class="lead">最近半年自己动手做了几个东西：一个把停下的 Agent 会话交给另一个 Agent 接着做的 Windows 工具（<strong>Motiverse</strong>）、一个把分期还款算进当月预算的记账 App（<strong>Budget+</strong>），还有几个写游戏时顺手留下的小工具。</p>
     <div class="acts">
       <a class="btn primary" href="#motiverse">看作品</a>
       <a class="btn" href="mailto:wherearemydream@foxmail.com">写邮件</a>
@@ -269,6 +273,7 @@
     <h2 id="mv-h">把停下的 Agent 会话，交给另一个 Agent 接着做</h2>
     <p class="lead" style="margin-top:18px">在 Codex 或 Antigravity 里干活，额度用完、想换模型、或只想换个 Agent 继续时，Motiverse 把本机最近一次会话压成一段<strong>可核对、可删减的交接正文</strong>，一键预填到目标应用——最后一步发送，仍由人确认。</p>
     <p class="meta-line"># Windows 桌面工具 · v0.1 · 2026.12 · C# / WPF · .NET Framework 4.8 · 无第三方依赖</p>
+    <p class="who"><b>我的角色：</b>产品定义、取舍、验收；代码由 AI 辅助写，我自己跑测试、自己验。</p>
 
     <div class="layout">
       <figure class="shot">
@@ -393,10 +398,8 @@
     <section class="data" aria-labelledby="mv-data-h">
       <h3 id="mv-data-h">能验证的部分</h3>
       <ul>
-        <li>源码：<code>src/</code> 下 10 个 <code>.cs</code> + 1 个 <code>Window.xaml</code>，约 1,825 行；两个读取器分别 13.4 KB、12.2 KB。</li>
-        <li>测试：<code>PackTests / LaunchTests / DraftFilesTests / RelayTests / CodexTests / AntigravityTests</code> 六个套件共 66 条断言；用合成数据，<code>./build.ps1 -Test</code>。</li>
-        <li>文档：设计稿 8.9 KB（3 条产品路线对比、6 条验收场景）、试用说明 3.1 KB、README 2.5 KB；2026-12-16 首次提交。</li>
-        <li>限制：仅 Windows；只支持 Codex 与 Antigravity 双向；只交接文字；Claude Code 未接入。</li>
+        <li>源码 <code>src/</code> 10 个 <code>.cs</code> + 1 个 <code>Window.xaml</code>（约 1,825 行）；6 个测试套件 66 条断言，<code>./build.ps1 -Test</code> 一条命令跑完。</li>
+        <li>设计稿 8.9 KB（3 条产品路线对比、6 条验收场景）+ 试用说明 + README；限制：仅 Windows、只支持 Codex ⇄ Antigravity、只交接文字。</li>
       </ul>
       <p class="fine">一个人做的自用 Demo，没有用户数据和线上部署；截图与示例均为合成内容。</p>
     </section>
@@ -408,6 +411,7 @@
     <h2 id="bp-h">把每期还款，算进这个月的预算</h2>
     <p class="lead" style="margin-top:18px">记账 App 把一笔分期记成一次支出；Budget+ 把<strong>每期还款算进当月预算</strong>，所以「这个月还能花多少」才是对的。先设月度预算，每记一笔、每添一个分期，剩余额度当场重算。</p>
     <p class="meta-line"># 记账 App · UniApp + Vue3 + Pinia · v1.0.0-alpha.7 · 2026</p>
+    <p class="who"><b>我的角色：</b>产品定义、取舍、验收；代码由 AI 辅助写，我自己跑测试、自己验。</p>
 
     <dl class="figs" aria-label="硬数据">
       <div><dt>113</dt><dd># 项自动化测试，6 个测试文件</dd></div>
@@ -438,12 +442,12 @@
     <section class="takes" aria-labelledby="bp-takes-h">
       <h3 id="bp-takes-h">三个当时想清楚的取舍</h3>
       <div class="take">
-        <h4>预算先行</h4>
-        <p>大多数记账 App 是先记后看；Budget+ 反过来，先设月度预算，再让每一笔支出、每一期还款都当场去扣它。首页只回答一个问题：这个月还能花多少。</p>
-      </div>
-      <div class="take">
         <h4>分期按「每期」进预算</h4>
         <p>一笔 12 期的分期，记账 App 记成一次大支出，当月预算就废了。Budget+ 让每期还款单独占住当月预算，添加分期时还给实时预览：日常支出、分期占用、新增月供各占多少。</p>
+      </div>
+      <div class="take">
+        <h4>预算先行</h4>
+        <p>大多数记账 App 是先记后看；Budget+ 反过来，先设月度预算，再让每一笔支出、每一期还款都当场去扣它。首页只回答一个问题：这个月还能花多少。</p>
       </div>
       <div class="take">
         <h4>提醒要早，别等超支</h4>
@@ -455,29 +459,26 @@
       <h3 id="bp-data-h">能验证的部分</h3>
       <ul>
         <li>测试：<code>npx vitest run</code> → 113 项通过，6 个测试文件。</li>
-        <li>修过 14 处分期 ↔ 预算联动缺陷（commit <code>9d8f6e2</code>）。</li>
-        <li>构建：GitHub Actions 自动构建并签名的 APK；H5 构建与 Android WebView 两套出口。</li>
+        <li>修过 14 处分期 ↔ 预算联动缺陷（commit <code>9d8f6e2</code>）；GitHub Actions 自动构建并签名的 APK。</li>
         <li>范围：预算（月度 + 分类信封）、记账、分期（到期提醒、影响预览）、报表、设置（周期 / 阈值 / 导出）。</li>
       </ul>
       <p class="fine">源码仓库为 private，可面谈演示或按需开权限。截图取自实际运行画面（H5 构建，390×844 视口）。</p>
     </section>
   </section>
 
-  <!-- ④ prd-generator -->
-  <section class="case" id="prd" aria-labelledby="prd-h">
-    <p class="kicker"><span class="prompt">~ $</span> cat prd-generator.md</p>
-    <h2 id="prd-h">把一句需求，变成一份能评审的 PRD</h2>
-    <p class="lead" style="margin-top:18px">输入一句话需求，产出结构化 PRD 草稿（背景、用户、范围、流程、验收）。有 H5 demo 与微信小程序两个入口。</p>
-    <p><a class="btn" href="https://maxterence.github.io/prd-generator-demo/" target="_blank" rel="noopener">打开 demo ↗</a></p>
-  </section>
-
-  <!-- ⑤ 小东西 -->
+  <!-- ④ 小东西（含 prd-generator） -->
   <section class="case" id="more" aria-labelledby="more-h">
     <p class="kicker"><span class="prompt">~ $</span> ls ./more</p>
-    <h2 id="more-h">写游戏时顺手做的六个小东西</h2>
+    <h2 id="more-h">顺手做的四个小东西</h2>
     <p class="lead" style="margin-top:18px">这些不是作品集主角，但它们是我自己动手的部分：从 TypeScript 引擎到单文件 29 KB 的小游戏。每个都写清能验证的数字。</p>
+    <p class="who"><b>我的角色：</b>同样是产品定义、取舍、验收；代码由 AI 辅助写，我自己跑测试、自己验。</p>
 
     <ul class="rows">
+      <li>
+        <span class="name">prd-generator</span>
+        <span class="desc">把一句需求变成结构化 PRD 草稿（背景、用户、范围、流程、验收）；H5 demo + 微信小程序，15 commits。</span>
+        <span class="link"><a href="https://maxterence.github.io/prd-generator-demo/" target="_blank" rel="noopener">打开 demo ↗</a></span>
+      </li>
       <li>
         <span class="name">cloud-slingshot</span>
         <span class="desc">TypeScript 写的弹弓游戏：引擎 27 K 字符 + 13 K 设计文档 + 2 个测试文件。</span>
@@ -489,29 +490,14 @@
         <span class="link"><span class="dim">private · 可面谈展示</span></span>
       </li>
       <li>
-        <span class="name">pawtrail</span>
-        <span class="desc">2D 像素平台跳跃，摇杆输入做过手感调校。</span>
-        <span class="link"><a href="https://maxterence.github.io/pawtrail/" target="_blank" rel="noopener">maxterence.github.io/pawtrail ↗</a></span>
-      </li>
-      <li>
         <span class="name">tudou-jump</span>
         <span class="desc">土豆跳跳：单文件 29 KB 的自动弹跳小游戏，四种平台 + 猫零食道具（猫条加速、罐头加分）。</span>
         <span class="link"><a href="https://maxterence.github.io/tudou-jump/" target="_blank" rel="noopener">maxterence.github.io/tudou-jump ↗</a></span>
       </li>
-      <li>
-        <span class="name">fanfan</span>
-        <span class="desc">AI 反转体内容生成器，从 0 到 1 做过的一版 H5。</span>
-        <span class="link"><a href="https://maxterence.github.io/fanfan/" target="_blank" rel="noopener">maxterence.github.io/fanfan ↗</a></span>
-      </li>
-      <li>
-        <span class="name">merge-worker</span>
-        <span class="desc">合成类 H5 小游戏，数值用蒙特卡洛模拟调过平衡，通关率约 22%。</span>
-        <span class="link"><a href="https://maxterence.github.io/merge-worker/" target="_blank" rel="noopener">maxterence.github.io/merge-worker ↗</a></span>
-      </li>
     </ul>
   </section>
 
-  <!-- ⑥ 经历 -->
+  <!-- ⑤ 经历 -->
   <section class="case" id="path" aria-labelledby="path-h">
     <p class="kicker"><span class="prompt">~ $</span> cat experience.log</p>
     <h2 id="path-h">六年，六家公司</h2>
@@ -525,7 +511,7 @@
           <th scope="row">2026.06 – 2026.12</th>
           <td>一群科技</td>
           <td>产品经理</td>
-          <td data-label="做了什么">海外游戏陪玩社交 App，0 到 1 参与；11 月起接手 AI 方向迭代</td>
+          <td data-label="做了什么">海外游戏陪玩社交 App，0 到 1 参与</td>
         </tr>
         <tr>
           <th scope="row">2025.11 – 2026.01</th>
@@ -561,7 +547,7 @@
     </table>
   </section>
 
-  <!-- ⑦ 联系 -->
+  <!-- ⑥ 联系 -->
   <section class="case" id="contact" aria-labelledby="contact-h">
     <p class="kicker"><span class="prompt">~ $</span> cat contact.txt</p>
     <h2 id="contact-h">写邮件，或者看 GitHub</h2>
@@ -576,7 +562,7 @@
 
 <footer class="foot">
   <div class="page" style="padding:0 var(--gap)">
-    <p># 谭恩雨 · 2026 年 12 月 · 深圳</p>
+    <p># 谭恩雨 · 2026 年 12 月 · 深圳 · <a href="en/index.html" hreflang="en">English version</a></p>
     <p># Motiverse 的交互区块是网页复刻，不是实时运行；Budget+ 截图取自实际运行画面（H5 构建，390×844 视口）。</p>
   </div>
 </footer>
