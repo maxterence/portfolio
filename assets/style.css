@@ -261,6 +261,8 @@ p { margin: 0; }
 .case .lead { margin-top: 16px; }
 .lead strong { color: var(--ink); font-weight: 600; }
 .meta-line { font-family: var(--font-mono); font-size: 12px; color: var(--muted); margin: 0 0 14px; }
+.meta-line a { color: var(--accent); text-decoration: none; }
+.meta-line a:hover { text-decoration: underline; }
 .who {
   font-size: 13.5px;
   color: var(--ink-2);
