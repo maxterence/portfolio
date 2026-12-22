@@ -62,6 +62,7 @@
     <h1 id="hero-name">Terence Tan</h1>
     <p class="hero__title">AI Product Manager · Shenzhen · 6 years in product</p>
     <p class="lead">Over the last six months I built a few things myself: <strong>Motiverse</strong>, a Windows tool that hands a stalled Agent session over to another Agent, and <strong>Budget+</strong>, a budgeting app that charges every installment payment against the current month — plus a few small tools I made while writing games.</p>
+    <p class="who"><b>My role across these projects:</b> product definition, trade-offs, and acceptance; code was written with AI assistance, and all tests were run and verified by me.</p>
     <div class="acts">
       <a class="btn primary" href="#motiverse">See the work</a>
       <a class="btn" href="mailto:terencetank@outlook.com">Email me</a>
@@ -78,9 +79,8 @@
   <section class="case" id="motiverse" aria-labelledby="mv-h">
     <p class="kicker"><span class="prompt">~ $</span> cat motiverse.md</p>
     <h2 id="mv-h">Hand a stalled Agent session to another Agent</h2>
-    <p class="lead">When you run out of quota in Codex or Antigravity, want to switch models, or simply continue in another Agent, Motiverse condenses your latest local session into a handoff text you can <strong>check and trim</strong>, then pre-fills it into the target app — the final send is still yours.</p>
+    <p class="lead">When you hit a quota limit or want to switch models between Codex and Antigravity, Motiverse condenses your latest local session into handoff text you can <strong>check and trim</strong>, then pre-fills the target app — the final send is still yours.</p>
     <p class="meta-line"># Windows desktop tool · v0.1 · Dec 2026 · C# / WPF · .NET Framework 4.8 · no third-party dependencies · <a href="https://github.com/maxterence/motiverse" target="_blank" rel="noopener">GitHub repo ↗</a></p>
-    <p class="who"><b>My role:</b> product definition, trade-offs and acceptance; the code was written with AI assistance, the tests were run and verified by me.</p>
 
     <div class="layout">
       <figure class="shot">
@@ -95,7 +95,7 @@
           <div class="replica__head">
             <p class="tag">Interactive replica · 4 steps</p>
             <h3>What actually happens in one handoff</h3>
-            <p class="note">UI and copy taken from the 16 Dec 2026 Windows demo. This is a web replica — nothing runs live and no app is opened.</p>
+            <p class="note">Web replica of the 16 Dec 2026 Windows demo — nothing runs live and no local app is opened.</p>
           </div>
 
           <div class="tabs" role="tablist" aria-label="Four steps of a handoff">
@@ -172,7 +172,7 @@
             </div>
           </div>
 
-          <div class="why" id="why" aria-live="polite"><p><b>Why a floating button first, not a global hotkey:</b> hotkeys get taken by other software (the trial notes say: if it is taken, double-click the tray icon). A floating button that stays on top, never steals focus and can be dragged keeps the main scene inside the original app — the switch is a single action in the middle.</p></div>
+          <div class="why" id="why" aria-live="polite"><p><b>Why a floating button instead of a global hotkey:</b> hotkeys collide with other apps (fallback: double-click the tray icon). A non-focus-stealing button lets you stay inside your current app.</p></div>
         </div>
       </div>
     </div>
@@ -188,25 +188,25 @@
       <h3 id="mv-takes-h">Three trade-offs I decided up front</h3>
       <div class="take">
         <h4>Pre-fill, never send</h4>
-        <p>One extra Ctrl+V buys you the guarantee that unchecked text, or a wrong session, never gets sent on its own. The target app keeps its own account, permissions and subscription. The protocol link carries only a directory and a draft pointer; the body stays local.</p>
+        <p>One extra Ctrl+V guarantees unchecked text or a wrong session is never sent on its own, while each target app keeps its own account, permissions, and subscription.</p>
       </div>
       <div class="take">
         <h4>Never guess the session from “most recent”</h4>
-        <p>The newest session is auto-selected only if it is under 2 hours old and at least 90 seconds newer than the second one; otherwise the candidates are laid out for you. Sessions are distinguished by app, working directory and session id; the foreground window is only used for ordering.</p>
+        <p>Auto-select only if the latest session is under 2 hours old and &gt;90s ahead of the second; otherwise list candidates. Distinguished by app and working directory; foreground window only orders them.</p>
       </div>
       <div class="take">
         <h4>Rather say what is missing</h4>
-        <p>It only reads text already saved on disk: no hooks installed, no config edits in either app, no always-on model calls. The un-saved last line, attachments and tool states will be missing, and the preview says “no reply seen yet”; secrets are masked by regex and drafts are deleted after 24 hours.</p>
+        <p>Reads only saved local text — no hooks, no app config edits, no background model calls. Missing replies are flagged in the preview, and secrets are masked by regex.</p>
       </div>
     </section>
 
     <section class="data" aria-labelledby="mv-data-h">
       <h3 id="mv-data-h">What you can verify</h3>
       <ul>
-        <li>Public repo: <a href="https://github.com/maxterence/motiverse" target="_blank" rel="noopener">github.com/maxterence/motiverse ↗</a> (10 <code>.cs</code> files + 1 <code>Window.xaml</code> under <code>src/</code>, about 1,825 lines; 6 test suites, 66 assertions, one command: <code>./build.ps1 -Test</code>).</li>
-        <li>Design doc 8.9 KB (three product routes compared, six acceptance scenarios) plus trial notes and README. Limits: Windows only, Codex ⇄ Antigravity only, text only.</li>
+        <li>Public repo: <a href="https://github.com/maxterence/motiverse" target="_blank" rel="noopener">github.com/maxterence/motiverse ↗</a> (10 <code>.cs</code> + 1 <code>Window.xaml</code>; run all tests with <code>./build.ps1 -Test</code>).</li>
+        <li>Scope &amp; limits: Windows only, Codex ⇄ Antigravity, text only; includes an 8.9 KB design doc (3 routes compared, 6 acceptance scenarios).</li>
       </ul>
-      <p class="fine">A solo demo for my own use: no users, no deployment; screenshots and sample data are synthetic.</p>
+      <p class="fine">Solo demo for personal use: no deployment or user data; screenshots and samples are synthetic.</p>
     </section>
   </section>
 
@@ -214,9 +214,8 @@
   <section class="case" id="budget" aria-labelledby="bp-h">
     <p class="kicker"><span class="prompt">~ $</span> cat budget-plus.md</p>
     <h2 id="bp-h">Charge every installment payment against this month</h2>
-    <p class="lead">A bookkeeping app records an installment as one lump expense. Budget+ charges <strong>each monthly payment against the current month</strong>, so “how much can I still spend” is finally the right number. Set the monthly budget first; every expense and every installment recalculates what is left.</p>
+    <p class="lead">Most bookkeeping apps record an installment as one lump expense. Budget+ charges <strong>each monthly payment against the current month</strong>, so “how much is left” stays accurate.</p>
     <p class="meta-line"># Bookkeeping app · UniApp + Vue3 + Pinia · v1.0.0-alpha.7 · 2026</p>
-    <p class="who"><b>My role:</b> product definition, trade-offs and acceptance; the code was written with AI assistance, the tests were run and verified by me.</p>
 
     <dl class="figs" aria-label="Hard numbers">
       <div><dt>113</dt><dd># automated tests, 6 test files</dd></div>
@@ -256,26 +255,25 @@
       <h3 id="bp-takes-h">Three trade-offs I decided up front</h3>
       <div class="take">
         <h4>Installments enter the budget per payment</h4>
-        <p>A 12-month plan recorded as one big expense destroys the month. Budget+ makes each payment hold its own part of the month, and shows a live preview while adding a plan: daily spend, installment share, the new payment, the total.</p>
+        <p>Each installment payment holds its own slice of the month, with a live preview of daily spend, existing plans, and the new monthly payment.</p>
       </div>
       <div class="take">
         <h4>Budget first</h4>
-        <p>Most bookkeeping apps record first and show later. Budget+ inverts it: set the monthly budget, and every expense and installment deducts from it on the spot. The home screen answers exactly one question: how much is left this month.</p>
+        <p>Set the budget first, then deduct every expense and installment on the spot. The home screen answers one question: how much is left this month.</p>
       </div>
       <div class="take">
         <h4>Warn early, not after overspending</h4>
-        <p>Alerts fire at 80% and 100%, with the threshold adjustable from 50% to 100%; a reminder arrives 3 days before each payment. Budget period can be monthly or weekly, with a configurable reset day.</p>
+        <p>Alerts at 80% and 100% (adjustable 50–100%), reminders 3 days before each payment due date, and configurable monthly or weekly reset cycles.</p>
       </div>
     </section>
 
     <section class="data" aria-labelledby="bp-data-h">
       <h3 id="bp-data-h">What you can verify</h3>
       <ul>
-        <li>Tests: <code>npx vitest run</code> → 113 passing across 6 test files.</li>
-        <li>14 installment ↔ budget linkage bugs fixed (commit <code>9d8f6e2</code>); GitHub Actions builds and signs the APK.</li>
-        <li>Scope: budget (monthly + category envelopes), expenses, installments (due reminders, impact preview), reports, settings (period / threshold / export).</li>
+        <li>Test command: <code>npx vitest run</code> verifies all budget and installment linkage cases.</li>
+        <li>Scope: monthly &amp; category budgets, expenses, installments (due reminders, impact preview), reports, and settings/export.</li>
       </ul>
-      <p class="fine">The source repository is private: I can walk you through it or grant access. Screenshots are real app captures (H5 build, 390×844 viewport).</p>
+      <p class="fine">Private repository — walkthrough or access on request. Screenshots are real captures (H5 build, 390×844 viewport).</p>
     </section>
   </section>
 
@@ -283,8 +281,7 @@
   <section class="case" id="more" aria-labelledby="more-h">
     <p class="kicker"><span class="prompt">~ $</span> ls ./more</p>
     <h2 id="more-h">Four small things I made along the way</h2>
-    <p class="lead">Not the headline of this portfolio, but they are the part I built with my own hands: from a TypeScript engine to a 29 KB single-file game. Each one carries numbers you can check.</p>
-    <p class="who"><b>My role:</b> again product definition, trade-offs and acceptance; code written with AI assistance, tests run and verified by me.</p>
+    <p class="lead">Not the centerpiece, just hands-on samples built along the way — from a TypeScript engine to a 29 KB single-file game.</p>
 
     <ul class="rows">
       <li>
@@ -354,7 +351,7 @@
           <th scope="row">2020.07 – 2022.04</th>
           <td>广州艾媒数聚信息咨询 (iiMedia Data)</td>
           <td>Product Associate</td>
-          <td data-label="What I did">iiMedia data centre (Web + H5); internal CRM from 0 to 1</td>
+          <td data-label="What I did">iiMedia data center (Web + H5); internal CRM from 0 to 1</td>
         </tr>
       </tbody>
     </table>
@@ -386,7 +383,6 @@
 <footer class="foot">
   <div class="page">
     <p># Terence Tan · December 2026 · Shenzhen · <a href="../index.html" hreflang="zh-CN">中文版</a></p>
-    <p># The Motiverse block is a web replica, not a live run; Budget+ screenshots are real captures (H5 build, 390×844 viewport).</p>
   </div>
 </footer>
 
@@ -401,10 +397,10 @@
 <script>
 window.PORTFOLIO_CFG = {
   whys: {
-    1: '<b>Why a floating button first, not a global hotkey:</b> hotkeys get taken by other software (the trial notes say: if it is taken, double-click the tray icon). A floating button that stays on top, never steals focus and can be dragged keeps the main scene inside the original app — the switch is a single action in the middle.',
-    2: '<b>Why 90 seconds:</b> auto-selection only looks at whether the newest session is under 2 hours old and more than 90 seconds newer than the second one; otherwise the candidates are laid out. One extra click beats mixing research context into a PRD handoff.',
-    3: '<b>Why offer “last instruction only”:</b> not everyone wants to hand over the whole conversation. Dropping from the full log to just the last line loses “what option B is”; the UI keeps hints like “no reply seen yet” so the receiver knows what is missing.',
-    4: '<b>Why pre-fill only:</b> the link carries just a draft file name (plus the local project folder when handing to Codex) and is checked against the 1950-character limit; write draft → open app → paste and send. All three steps are observable and cancellable. Drafts are deleted after 24 hours.'
+    1: '<b>Why a floating button instead of a global hotkey:</b> hotkeys collide with other apps (fallback: double-click the tray icon). A non-focus-stealing button lets you stay inside your current app.',
+    2: '<b>Why 90 seconds:</b> auto-select only triggers when the latest session is under 2 hours old and >90s ahead of the second; otherwise candidates are listed so research context never leaks into a PRD.',
+    3: '<b>Why “last instruction only”:</b> useful when you don’t want to share the whole chat. Dropping earlier context loses what “option B” means, so the preview flags missing context.',
+    4: '<b>Why pre-fill only:</b> the link carries only a draft pointer (falls back to copy-only past 1,950 chars). Write draft → open app → paste and send stays observable; drafts expire after 24 hours.'
   },
   pickHint: function (title) {
     return 'Picked “' + title + '” → next, check the preview. Nothing was guessed for you: when two sessions sit inside 90 seconds, it always asks.';
