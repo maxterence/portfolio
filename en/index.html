@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,7 +8,22 @@
 <meta property="og:title" content="Terence Tan · AI Product Manager portfolio">
 <meta property="og:description" content="Motiverse · Budget+ · and a few small things I built myself.">
 <meta property="og:type" content="website">
+<meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0a0f0b">
+<script>
+(function () {
+  try {
+    var t = localStorage.getItem('portfolio-theme');
+    if (t === 'light' || t === 'dark') {
+      document.documentElement.dataset.theme = t;
+      var m = document.querySelector('meta[name="color-scheme"]');
+      if (m) m.content = t;
+      var tc = document.querySelector('meta[name="theme-color"]');
+      if (tc) tc.content = t === 'light' ? '#f7f6f1' : '#0a0f0b';
+    }
+  } catch (e) {}
+})();
+</script>
 <link rel="alternate" hreflang="zh-CN" href="../index.html">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%230a0f0b'/><text x='16' y='23' font-size='18' text-anchor='middle' fill='%236bff9e' font-family='monospace'>$</text></svg>">
 <link rel="preload" href="../assets/fonts/martian-mono-400.woff2" as="font" type="font/woff2" crossorigin>
@@ -28,7 +43,13 @@
         <a href="#path">./path</a>
         <a href="#contact">./contact</a>
       </nav>
-      <a class="nav__lang" href="../index.html" hreflang="zh-CN">中文</a>
+      <div class="nav__tools">
+        <button class="theme-btn" id="themeToggle" type="button" aria-label="Switch to light mode" title="Switch to light mode" aria-pressed="false">
+          <svg class="ico-sun" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+          <svg class="ico-moon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <a class="nav__lang" href="../index.html" hreflang="zh-CN">中文</a>
+      </div>
     </div>
   </div>
 </header>
@@ -97,7 +118,7 @@
                   <span class="hint">The only thing that stays on screen: a floating button that sits on top, never steals focus, and can be dragged.</span>
                   <button class="floatpill" type="button" id="mockFloat" aria-label="Floating button: hand the current Codex session to Antigravity">
                     <span class="badge" aria-hidden="true">
-                      <svg width="16" height="11" viewBox="0 0 18 10" fill="none"><path d="M0 10 L4 0 L9 7 L14 0 L18 10" stroke="#06130a" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg>
+                      <svg width="16" height="11" viewBox="0 0 18 10" fill="none"><path d="M0 10 L4 0 L9 7 L14 0 L18 10" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg>
                     </span>
                     <span><span class="t">Hand off → Antigravity</span><span class="s">Codex · 7-day reading reminder</span></span>
                   </button>
@@ -400,7 +421,9 @@ window.PORTFOLIO_CFG = {
   goBtnText: function (to) { return 'Copy and open ' + to; },
   goStatus: function (to) { return to + ' requested, text placed on the clipboard · not sent. (Web replica: no app is actually launched.)'; },
   copyStatus: 'Handoff text copied · paste it in the target app, check it, then send it yourself. (Web replica: your clipboard is untouched.)',
-  copiedAnnounce: 'Email address copied'
+  copiedAnnounce: 'Email address copied',
+  switchToLightLabel: 'Switch to light mode',
+  switchToDarkLabel: 'Switch to dark mode'
 };
 </script>
 <script src="../assets/app.js" defer></script>

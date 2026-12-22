@@ -2,6 +2,84 @@
   var cfg = window.PORTFOLIO_CFG;
   if (!cfg) return;
 
+  /* ---------- 0. Dark / Light theme toggle with circular View Transition ---------- */
+  var STORAGE_KEY = 'portfolio-theme';
+  var rootEl = document.documentElement;
+  var themeBtn = document.getElementById('themeToggle');
+  var metaScheme = document.querySelector('meta[name="color-scheme"]');
+  var metaThemeColor = document.querySelector('meta[name="theme-color"]');
+
+  function currentTheme() {
+    return rootEl.dataset.theme === 'light' ? 'light' : 'dark';
+  }
+
+  function applyTheme(theme, persist) {
+    var next = theme === 'light' ? 'light' : 'dark';
+    rootEl.dataset.theme = next;
+    if (metaScheme) metaScheme.content = next;
+    if (metaThemeColor) metaThemeColor.content = next === 'light' ? '#f7f6f1' : '#0a0f0b';
+    if (themeBtn) {
+      var label = next === 'light'
+        ? (cfg.switchToDarkLabel || 'Switch to dark mode')
+        : (cfg.switchToLightLabel || 'Switch to light mode');
+      themeBtn.setAttribute('aria-label', label);
+      themeBtn.setAttribute('title', label);
+      themeBtn.setAttribute('aria-pressed', next === 'light' ? 'true' : 'false');
+    }
+    if (persist) {
+      try { localStorage.setItem(STORAGE_KEY, next); } catch (e) {}
+    }
+  }
+
+  applyTheme(currentTheme(), false);
+
+  if (themeBtn) {
+    themeBtn.addEventListener('click', function (e) {
+      var next = currentTheme() === 'light' ? 'dark' : 'light';
+      var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      if (!document.startViewTransition || reduceMotion) {
+        applyTheme(next, true);
+        return;
+      }
+
+      var rect = themeBtn.getBoundingClientRect();
+      var hasPointer = e.clientX || e.clientY;
+      var x = hasPointer ? e.clientX : rect.left + rect.width / 2;
+      var y = hasPointer ? e.clientY : rect.top + rect.height / 2;
+      var endRadius = Math.hypot(
+        Math.max(x, window.innerWidth - x),
+        Math.max(y, window.innerHeight - y)
+      );
+
+      var transition = document.startViewTransition(function () {
+        applyTheme(next, true);
+      });
+
+      transition.ready.then(function () {
+        document.documentElement.animate(
+          {
+            clipPath: [
+              'circle(0px at ' + x + 'px ' + y + 'px)',
+              'circle(' + endRadius + 'px at ' + x + 'px ' + y + 'px)'
+            ]
+          },
+          {
+            duration: 520,
+            easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+            pseudoElement: '::view-transition-new(root)'
+          }
+        );
+      }).catch(function () {});
+    });
+  }
+
+  window.addEventListener('storage', function (e) {
+    if (e.key === STORAGE_KEY && (e.newValue === 'light' || e.newValue === 'dark')) {
+      applyTheme(e.newValue, false);
+    }
+  });
+
   /* ---------- 1. Active nav highlight ---------- */
   var navLinks = Array.prototype.slice.call(document.querySelectorAll('.nav__links a[href^="#"]'));
   var sections = navLinks

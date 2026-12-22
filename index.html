@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,7 +8,22 @@
 <meta property="og:title" content="谭恩雨 · AI 产品经理作品集">
 <meta property="og:description" content="Motiverse · Budget+ · 以及几个自己动手做的小东西。">
 <meta property="og:type" content="website">
+<meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0a0f0b">
+<script>
+(function () {
+  try {
+    var t = localStorage.getItem('portfolio-theme');
+    if (t === 'light' || t === 'dark') {
+      document.documentElement.dataset.theme = t;
+      var m = document.querySelector('meta[name="color-scheme"]');
+      if (m) m.content = t;
+      var tc = document.querySelector('meta[name="theme-color"]');
+      if (tc) tc.content = t === 'light' ? '#f7f6f1' : '#0a0f0b';
+    }
+  } catch (e) {}
+})();
+</script>
 <link rel="alternate" hreflang="en" href="en/index.html">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%230a0f0b'/><text x='16' y='23' font-size='18' text-anchor='middle' fill='%236bff9e' font-family='monospace'>$</text></svg>">
 <link rel="preload" href="assets/fonts/martian-mono-400.woff2" as="font" type="font/woff2" crossorigin>
@@ -28,7 +43,13 @@
         <a href="#path">./path</a>
         <a href="#contact">./contact</a>
       </nav>
-      <a class="nav__lang" href="en/index.html" hreflang="en">EN</a>
+      <div class="nav__tools">
+        <button class="theme-btn" id="themeToggle" type="button" aria-label="切换到浅色模式" title="切换到浅色模式" aria-pressed="false">
+          <svg class="ico-sun" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+          <svg class="ico-moon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <a class="nav__lang" href="en/index.html" hreflang="en">EN</a>
+      </div>
     </div>
   </div>
 </header>
@@ -98,7 +119,7 @@
                   <span class="hint">屏幕上唯一常驻的东西：一个置顶、不抢焦点、可拖动的按钮</span>
                   <button class="floatpill" type="button" id="mockFloat" aria-label="悬浮按钮：把当前 Codex 会话转交给 Antigravity">
                     <span class="badge" aria-hidden="true">
-                      <svg width="16" height="11" viewBox="0 0 18 10" fill="none"><path d="M0 10 L4 0 L9 7 L14 0 L18 10" stroke="#06130a" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg>
+                      <svg width="16" height="11" viewBox="0 0 18 10" fill="none"><path d="M0 10 L4 0 L9 7 L14 0 L18 10" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg>
                     </span>
                     <span><span class="t">转交 → Antigravity</span><span class="s">Codex · 读书 App 的 7 天提醒</span></span>
                   </button>
@@ -404,7 +425,9 @@ window.PORTFOLIO_CFG = {
   goBtnText: function (to) { return '复制并打开 ' + to; },
   goStatus: function (to) { return '已请求打开 ' + to + '，内容已放上剪贴板 · 未自动发送。（网页复刻：不会真的启动应用）'; },
   copyStatus: '已复制交接正文 · 请到目标应用粘贴、核对后自己发送。（网页复刻：不会改动你的剪贴板）',
-  copiedAnnounce: '已复制邮箱地址'
+  copiedAnnounce: '已复制邮箱地址',
+  switchToLightLabel: '切换到浅色模式',
+  switchToDarkLabel: '切换到深色模式'
 };
 </script>
 <script src="assets/app.js" defer></script>
