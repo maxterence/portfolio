@@ -62,6 +62,7 @@
     <h1 id="hero-name">谭恩雨</h1>
     <p class="hero__title">AI 产品经理 · 深圳 · 6 年产品经验</p>
     <p class="lead">最近半年自己动手做了几个东西：一个把停下的 Agent 会话交给另一个 Agent 接着做的 Windows 工具（<strong>Motiverse</strong>）、一个把分期还款算进当月预算的记账 App（<strong>Budget+</strong>），还有几个写游戏时顺手留下的小工具。</p>
+    <p class="who"><b>关于这些项目：</b>均由我负责产品定义、取舍与验收；代码由 AI 辅助编写，测试与验收我自己跑。</p>
     <div class="acts">
       <a class="btn primary" href="#motiverse">看作品</a>
       <a class="btn" href="mailto:terencetank@outlook.com">写邮件</a>
@@ -78,9 +79,8 @@
   <section class="case" id="motiverse" aria-labelledby="mv-h">
     <p class="kicker"><span class="prompt">~ $</span> cat motiverse.md</p>
     <h2 id="mv-h">把停下的 Agent 会话，交给另一个 Agent 接着做</h2>
-    <p class="lead">在 Codex 或 Antigravity 里干活，额度用完、想换模型、或只想换个 Agent 继续时，Motiverse 把本机最近一次会话压成一段<strong>可核对、可删减的交接正文</strong>，一键预填到目标应用——最后一步发送，仍由人确认。</p>
+    <p class="lead">在 Codex 或 Antigravity 里干活，额度用完或想换模型时，Motiverse 把本机最近一次会话压成<strong>可核对、可删减的交接正文</strong>，一键预填到目标应用——最后一步发送，仍由人确认。</p>
     <p class="meta-line"># Windows 桌面工具 · v0.1 · 2026.12 · C# / WPF · .NET Framework 4.8 · 无第三方依赖 · <a href="https://github.com/maxterence/motiverse" target="_blank" rel="noopener">GitHub 源码 ↗</a></p>
-    <p class="who"><b>我的角色：</b>产品定义、取舍、验收；代码由 AI 辅助写，我自己跑测试、自己验。</p>
 
     <div class="layout">
       <figure class="shot">
@@ -95,7 +95,7 @@
           <div class="replica__head">
             <p class="tag">交互复刻 · 4 步</p>
             <h3>一次接力，实际发生了什么</h3>
-            <p class="note">界面与文案取自 2026-12-16 的 Windows Demo。这里是网页复刻，不是实时运行，也不会真的打开应用。</p>
+            <p class="note">取自 2026-12-16 Windows Demo 的网页复刻，非实时运行，不会打开本机应用。</p>
           </div>
 
           <div class="tabs" role="tablist" aria-label="接力流程四步">
@@ -176,7 +176,7 @@
             </div>
           </div>
 
-          <div class="why" id="why" aria-live="polite"><p><b>为什么先是悬浮按钮，而不是全局快捷键：</b>热键可能被别的软件占用（试用说明里写了被占用就双击托盘图标）。悬浮按钮置顶、不抢焦点、可拖动，主场景始终是「留在原应用里」，切换只是中途的一个动作。</p></div>
+          <div class="why" id="why" aria-live="polite"><p><b>为什么先做悬浮按钮，而不是全局快捷键：</b>热键容易和别的软件冲突（冲突时可双击托盘图标）。悬浮按钮置顶、不抢焦点，主场景仍是留在原应用里干活。</p></div>
         </div>
       </div>
     </div>
@@ -192,25 +192,25 @@
       <h3 id="mv-takes-h">三个当时想清楚的取舍</h3>
       <div class="take">
         <h4>只预填，不代发</h4>
-        <p>多一步 Ctrl+V，换来的是不会把没核对的内容、或选错的会话直接发出去；目标应用继续用它自己的账号、权限和订阅。协议链接里只放目录和草稿指针，正文留在本机。</p>
+        <p>多一步 Ctrl+V，换来不误发未核对内容或错选会话；目标应用继续沿用各自的账号、权限和订阅。</p>
       </div>
       <div class="take">
         <h4>不靠「最近」猜会话</h4>
-        <p>最近一条得在 2 小时内、且与第二条相差超过 90 秒才自动选中；否则把候选摊开让你选。先按应用、工作目录和会话标识区分，前台窗口只用于排序。</p>
+        <p>仅在 2 小时内且领先第二条超过 90 秒时自动选中，否则列出候选；先按应用与工作目录区分，前台窗口只做排序。</p>
       </div>
       <div class="take">
         <h4>宁可承认缺了什么</h4>
-        <p>只读本机已保存的文字：不装 Hooks、不改两个应用的配置、不常驻调模型。未落盘的最后一句、附件、工具执行状态会缺失；预览里会写明「尚未看到回复」，密钥做正则遮盖，草稿 24 小时清理。</p>
+        <p>只读本机已落盘文字，不装 Hooks、不改应用配置、不常驻调模型；缺失回复在预览中明示，密钥正则脱敏。</p>
       </div>
     </section>
 
     <section class="data" aria-labelledby="mv-data-h">
       <h3 id="mv-data-h">能验证的部分</h3>
       <ul>
-        <li>公开仓库：<a href="https://github.com/maxterence/motiverse" target="_blank" rel="noopener">github.com/maxterence/motiverse ↗</a>（<code>src/</code> 10 个 <code>.cs</code> + 1 个 <code>Window.xaml</code>，约 1,825 行；6 个测试套件 66 条断言，<code>./build.ps1 -Test</code> 一条命令跑完）。</li>
-        <li>设计稿 8.9 KB（3 条产品路线对比、6 条验收场景）+ 试用说明 + README；限制：仅 Windows、只支持 Codex ⇄ Antigravity、只交接文字。</li>
+        <li>公开仓库：<a href="https://github.com/maxterence/motiverse" target="_blank" rel="noopener">github.com/maxterence/motiverse ↗</a>（10 个 <code>.cs</code> + 1 个 <code>Window.xaml</code>，一条 <code>./build.ps1 -Test</code> 跑完全部测试）。</li>
+        <li>边界与文档：仅支持 Windows、Codex ⇄ Antigravity、纯文字交接；内含 8.9 KB 设计稿（3 条路线对比、6 条验收场景）。</li>
       </ul>
-      <p class="fine">一个人做的自用 Demo，没有用户数据和线上部署；截图与示例均为合成内容。</p>
+      <p class="fine">自用 Demo，无线上部署与真实用户数据；截图与示例均为合成内容。</p>
     </section>
   </section>
 
@@ -218,9 +218,8 @@
   <section class="case" id="budget" aria-labelledby="bp-h">
     <p class="kicker"><span class="prompt">~ $</span> cat budget-plus.md</p>
     <h2 id="bp-h">把每期还款，算进这个月的预算</h2>
-    <p class="lead">记账 App 把一笔分期记成一次支出；Budget+ 把<strong>每期还款算进当月预算</strong>，所以「这个月还能花多少」才是对的。先设月度预算，每记一笔、每添一个分期，剩余额度当场重算。</p>
+    <p class="lead">普通记账 App 把一笔分期算成一次支出；Budget+ 把<strong>每期还款计入当月预算</strong>，让「这个月还能花多少」始终准确。</p>
     <p class="meta-line"># 记账 App · UniApp + Vue3 + Pinia · v1.0.0-alpha.7 · 2026</p>
-    <p class="who"><b>我的角色：</b>产品定义、取舍、验收；代码由 AI 辅助写，我自己跑测试、自己验。</p>
 
     <dl class="figs" aria-label="硬数据">
       <div><dt>113</dt><dd># 项自动化测试，6 个测试文件</dd></div>
@@ -260,26 +259,25 @@
       <h3 id="bp-takes-h">三个当时想清楚的取舍</h3>
       <div class="take">
         <h4>分期按「每期」进预算</h4>
-        <p>一笔 12 期的分期，记账 App 记成一次大支出，当月预算就废了。Budget+ 让每期还款单独占住当月预算，添加分期时还给实时预览：日常支出、分期占用、新增月供各占多少。</p>
+        <p>每期还款单独占用当月额度，新增分期时实时预览日常支出、既有分期与新增月供的占比。</p>
       </div>
       <div class="take">
         <h4>预算先行</h4>
-        <p>大多数记账 App 是先记后看；Budget+ 反过来，先设月度预算，再让每一笔支出、每一期还款都当场去扣它。首页只回答一个问题：这个月还能花多少。</p>
+        <p>先定月度预算，再让每笔支出和分期当场扣减；首页只回答一个问题：这个月还能花多少。</p>
       </div>
       <div class="take">
         <h4>提醒要早，别等超支</h4>
-        <p>超支预警分 80% 和 100% 两档，阈值可调 50–100%；每期还款前 3 天提醒。预算周期支持月 / 周，重置日可改。</p>
+        <p>80% / 100% 两档预警（阈值 50–100% 可调），每期还款前 3 天提醒，支持月 / 周周期与自定义重置日。</p>
       </div>
     </section>
 
     <section class="data" aria-labelledby="bp-data-h">
       <h3 id="bp-data-h">能验证的部分</h3>
       <ul>
-        <li>测试：<code>npx vitest run</code> → 113 项通过，6 个测试文件。</li>
-        <li>修过 14 处分期 ↔ 预算联动缺陷（commit <code>9d8f6e2</code>）；GitHub Actions 自动构建并签名的 APK。</li>
-        <li>范围：预算（月度 + 分类信封）、记账、分期（到期提醒、影响预览）、报表、设置（周期 / 阈值 / 导出）。</li>
+        <li>测试命令：<code>npx vitest run</code> 一键验证全部预算与分期联动用例。</li>
+        <li>功能范围：月度与分类预算、日常记账、分期（到期提醒 / 影响预览）、报表、周期与数据导出。</li>
       </ul>
-      <p class="fine">源码仓库为 private，可面谈演示或按需开权限。截图取自实际运行画面（H5 构建，390×844 视口）。</p>
+      <p class="fine">源码仓库为 private，可面谈演示或按需开权限；截图取自 H5 实际运行画面（390×844 视口）。</p>
     </section>
   </section>
 
@@ -287,8 +285,7 @@
   <section class="case" id="more" aria-labelledby="more-h">
     <p class="kicker"><span class="prompt">~ $</span> ls ./more</p>
     <h2 id="more-h">顺手做的四个小东西</h2>
-    <p class="lead">这些不是作品集主角，但它们是我自己动手的部分：从 TypeScript 引擎到单文件 29 KB 的小游戏。每个都写清能验证的数字。</p>
-    <p class="who"><b>我的角色：</b>同样是产品定义、取舍、验收；代码由 AI 辅助写，我自己跑测试、自己验。</p>
+    <p class="lead">非作品集主角，但都是自己动手验证想法的样本：从 TypeScript 引擎到 29 KB 单文件小游戏。</p>
 
     <ul class="rows">
       <li>
@@ -390,7 +387,6 @@
 <footer class="foot">
   <div class="page">
     <p># 谭恩雨 · 2026 年 12 月 · 深圳 · <a href="en/index.html" hreflang="en">English version</a></p>
-    <p># Motiverse 的交互区块是网页复刻，不是实时运行；Budget+ 截图取自实际运行画面（H5 构建，390×844 视口）。</p>
   </div>
 </footer>
 
@@ -405,10 +401,10 @@
 <script>
 window.PORTFOLIO_CFG = {
   whys: {
-    1: '<b>为什么先是悬浮按钮，而不是全局快捷键：</b>热键可能被别的软件占用（试用说明里写了被占用就双击托盘图标）。悬浮按钮置顶、不抢焦点、可拖动，主场景始终是「留在原应用里」，切换只是中途的一个动作。',
-    2: '<b>为什么是 90 秒：</b>自动判断只看最近一条是否在 2 小时内、且与第二条相差超过 90 秒；否则把候选摆出来。宁可多点一下，也不要把调研的上下文混进 PRD 的交接里。',
-    3: '<b>为什么要有「仅最后一条指令」：</b>不是所有人愿意把整段对话交出去。271 → 200 字符的代价是丢掉「方案 B 是什么」；界面会保留「最后一条指令尚未看到回复」这类提示，让接收方知道自己缺什么。',
-    4: '<b>为什么只预填：</b>链接只带草稿文件名（转给 Codex 时另带本地项目目录），并检查 1950 字符上限；写草稿 → 开应用 → 人工粘贴发送，三步都可观察、可取消。草稿 24 小时后清理，退出即停止。'
+    1: '<b>为什么先做悬浮按钮，而不是全局快捷键：</b>热键容易和别的软件冲突（冲突时可双击托盘图标）。悬浮按钮置顶、不抢焦点，主场景仍是留在原应用里干活。',
+    2: '<b>为什么是 90 秒：</b>仅当最近会话在 2 小时内、且领先第二条超过 90 秒时自动选中；否则摊开候选，避免把调研上下文混进 PRD。',
+    3: '<b>为什么提供「仅最后一条指令」：</b>不想交出整段对话时可只发最后一句；代价是会丢掉前文定义（如方案 B 是什么），预览会明示缺失。',
+    4: '<b>为什么只预填：</b>协议链接只带草稿指针（超 1950 字符退回仅复制），写草稿 → 开应用 → 人工粘贴发送全程可控；草稿 24 小时后自动清理。'
   },
   pickHint: function (title) {
     return '已选「' + title + '」→ 下一步看预览。程序没有替你猜，90 秒内并列时永远先问。';
